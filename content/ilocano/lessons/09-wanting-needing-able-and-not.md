@@ -92,6 +92,21 @@ Ilocanos rarely say a bare **Saan** to an offer, especially of food. Soften it:
 > **Nanganakon, agyamanak.** — "I've already eaten, thanks." (the classic polite refusal)
 > **Bassit laeng, apo.** — "Just a little, please." (when refusing outright would be rude)
 
+## Dialogue
+
+Ana meets Ben, who is still learning.
+
+| Speaker | Ilocano | English |
+|---|---|---|
+| Ana | **Agsasaoka iti Ilokano?** | Do you speak Ilocano? |
+| Ben | **Bassit laeng.** | Just a little. |
+| Ana | **Maawatam?** | Do you understand? |
+| Ben | **Saanko a maawatan.** | I don't understand. |
+| Ana | **Awan ti problema. Kayatmo ti umay?** | No problem. Do you want to come? |
+| Ben | **Wen. Kayatko ti mangan.** | Yes. I want to eat. |
+
+> 💡 **Saanko a maawatan** takes the linker **a**; **Awan ti problema** uses **awan**, because it denies that a problem exists. **Kayat** takes the *-ko* set: **Kayatmo**, **Kayatko**.
+
 ## Check yourself
 
 1. Negate **Nangan ni Ben** with both **saan** and **di**. Which one needs a linker?

@@ -115,6 +115,21 @@ The **Pattern** column tells you how the completed form is built: **ag-** → **
 
 > **Nanganka?** — "Have you eaten?" This is the classic Ilocano greeting as much as a question. Answer **Wen, nanganakon** ("Yes, I've eaten already"), and expect to be fed anyway.
 
+## Dialogue
+
+Ben drops by while Ana is resting.
+
+| Speaker | Ilocano | English |
+|---|---|---|
+| Ben | **Nanganka?** | Have you eaten? |
+| Ana | **Wen, nanganakon. Sika?** | Yes, I've eaten already. And you? |
+| Ben | **Mabisinak.** | I'm hungry. |
+| Ana | **Manganka.** | Eat. |
+| Ben | **Agyamanak. Aginanata bassit.** | Thank you. Let's rest a bit (the two of us). |
+| Ana | **Sige.** | OK. |
+
+> 💡 **Nanganka?** is the completed form (*mangan* → *nangan*), **Manganka** is the neutral form as a command, and **Aginanata** is neutral + **-ta**: "let's, the two of us".
+
 ## Check yourself
 
 1. Give the four forms of **agluto** (to cook).

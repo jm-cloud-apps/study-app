@@ -91,6 +91,21 @@ Particles combine, usually short before long:
 > **Nanganka kadin?** — "Have you eaten yet?" (*kadi* + *-n*)
 > **Saan pay laeng.** — "Not yet, still not."
 
+## Dialogue
+
+Ana and Ben, around lunchtime.
+
+| Speaker | Ilocano | English |
+|---|---|---|
+| Ana | **Nanganka kadin?** | Have you eaten yet? |
+| Ben | **Saan pay laeng.** | Not yet, still not. |
+| Ana | **Ala, mangantayon!** | Come on, let's eat! |
+| Ben | **Wen ngarud! Umay kano ni Lola.** | Yes, of course! Grandma's coming, apparently. |
+| Ana | **Umay ngata.** | She'll probably come. |
+| Ben | **Nasayaat ngarud!** | That's great, then! |
+
+> 💡 Ben has only heard that Grandma is coming (**kano**); Ana is guessing (**ngata**). **Kadin** stacks *kadi* + *-n*, and **mangantayon** adds *-n* (now) to *mangantayo*.
+
 ## Check yourself
 
 1. Make **Umayka ditoy** ("Come here") polite.

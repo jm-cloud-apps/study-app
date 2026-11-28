@@ -93,6 +93,21 @@ Other pronouns just attach: **basaenda** (they'll read it), **binasana** (he/she
 
 Now you can read it: **ayaten** (to love someone, *-en* focus) in the ongoing form **ay-ayaten**, plus **-ka**, fused "I → you". The person loved is the focus, which is a nice thought to end a grammar lesson on.
 
+## Dialogue
+
+Ana comes back from the shop; her brother Ben has been cleaning.
+
+| Speaker | Ilocano | English |
+|---|---|---|
+| Ana | **Ania ti aramidem?** | What are you doing? |
+| Ben | **Dinalusak ti sala.** | I cleaned the living room. |
+| Ana | **Ginatangko ti kape.** | I bought the coffee. |
+| Ben | **Itedmo kaniak.** | Give it to me. |
+| Ana | **Imbaga ni Nanang a manganka.** | Mom said that you should eat. |
+| Ben | **Nanganakon.** | I've eaten already. |
+
+> 💡 The first five lines all use a non-actor focus: **-en** fused with *-mo* (**aramidem**), **-an** fused with *-ko* (**dinalusak**), completed **-in-** (**ginatangko**), **i-** (**itedmo**) and completed **i-** (**imbaga**). Ben's last line switches back to the actor form (**nanganakon**).
+
 ## Check yourself
 
 1. Explain the difference between **Gimmatangak iti mangga** and **Ginatangko ti mangga**.
