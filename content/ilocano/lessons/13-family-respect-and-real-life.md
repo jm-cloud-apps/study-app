@@ -80,6 +80,20 @@ And the near-misses that are actually helpful: **ditoy** (*dito*), **aldaw** (*a
 
 Real Ilocano, like real Tagalog, borrows freely. English verbs take Ilocano prefixes and endings: **Nag-text-ak kenka** ("I texted you"), **Ag-drive-ak** ("I'll drive"). Many Ilocanos also speak Tagalog and English, so switching mid-conversation is normal, especially among younger speakers and in the diaspora. Don't be embarrassed to fill a gap with an English word; just keep the Ilocano frame (the markers, the pronoun endings) around it.
 
+## Dialogue
+
+Ben visits his grandmother.
+
+| Speaker | Ilocano | English |
+|---|---|---|
+| Ben | **Naimbag a malem, apo! Kumustakayo?** | Good afternoon (respectfully)! How are you? |
+| Lola | **Naimbag met. Mangantayon!** | Fine. Let's eat now! |
+| Ben | **Agyamanak, apo. Nagimasen!** | Thank you (respectfully). (He tastes it.) So delicious! |
+| Lola | **Manganka.** | Eat (have some more). |
+| Ben | **Bassit laeng, apo.** | Just a little, please. |
+
+> 💡 Ben shows respect twice over: **apo** at the end of his phrases, and **Kumustakayo** (plural *kayo*) to one person. Lola, the elder, uses plain **-ka**.
+
 ## Check yourself
 
 1. Greet your grandmother in the morning respectfully, using both **apo** and **kayo**.

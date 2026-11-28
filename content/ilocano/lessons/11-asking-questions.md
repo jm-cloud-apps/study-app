@@ -77,6 +77,21 @@ Short answers are fine, and the markers from lesson 4 come along:
 > **Sadino ti papanam?** — **Idiay Vigan.** — "Where are you going?" — "Vigan."
 > **Mano ti annakmo?** — **Tallo.** — "How many children do you have?" — "Three."
 
+## Dialogue
+
+Ana passes Ben in the street.
+
+| Speaker | Ilocano | English |
+|---|---|---|
+| Ana | **Papanam?** | Where are you going? |
+| Ben | **Idiay tiendaan. Sika?** | To the market. And you? |
+| Ana | **Idiay laeng.** | Just over there. |
+| Ben | **Kaano ti fiesta?** | When's the fiesta? |
+| Ana | **Intono bigat.** | Tomorrow. |
+| Ben | **Nasayaat ngarud!** | That's great, then! |
+
+> 💡 **Papanam?** is a greeting, so Ana's vague **Idiay laeng** is a perfectly polite answer. **Kaano** asks "when", and **intono** points the answer forward.
+
 ## Check yourself
 
 1. Turn **Adda tubig** ("There's water") into a question in two ways.
