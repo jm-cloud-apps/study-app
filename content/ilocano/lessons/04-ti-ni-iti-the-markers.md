@@ -97,6 +97,21 @@ Using **ni** with a kin word sounds personal and specific; you'll hear it all th
 | **ngem** | but | **Nalaing, ngem nabannog.** — Skilled, but tired. |
 | **wenno** | or | **kape wenno tsaa** — coffee or tea |
 
+## Dialogue
+
+Ana comes home from the market. Watch which marker goes in front of each noun.
+
+| Speaker | Ilocano | English |
+|---|---|---|
+| Ana | **Naimbag a malem! Immay ni Lola.** | Good afternoon! Grandma came. |
+| Ben | **Kape wenno tsaa?** | Coffee or tea? |
+| Ana | **Kape. Gimmatangak iti tinapay.** | Coffee. I bought some bread. |
+| Ben | **Kape ken tinapay!** | Coffee and bread! |
+| Ana | **Itedmo ken ni Lola.** | Give it to Grandma. |
+| Ben | **Sige.** | OK. |
+
+> 💡 **ni Lola** is Grandma as the subject, **ken ni Lola** is Grandma as the one receiving, and **iti tinapay** is "some bread", not a particular loaf.
+
 ## Check yourself
 
 1. Translate: "Ben's dog is big." (Which marker goes before *Ben*, and which before *dog*?)
