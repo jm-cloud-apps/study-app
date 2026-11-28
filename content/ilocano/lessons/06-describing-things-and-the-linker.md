@@ -97,6 +97,21 @@ For "more" of a quantity, use **ad-adu** (from **adu**, many): **Ad-adu pay a li
 
 > ⚠️ Complimenting food is close to obligatory at an Ilocano table, and saying **Naimas!** to the cook is the quickest way to win a grandmother over. Saying it more than once is not overdoing it.
 
+## Dialogue
+
+Ana has cooked; Ben is at her table.
+
+| Speaker | Ilocano | English |
+|---|---|---|
+| Ana | **Mangantayo!** | Let's eat! |
+| Ben | **Naimas unay.** | Very delicious. |
+| Ana | **Agyamanak.** | Thank you. |
+| Ben | **Daytoy ti kaimasan a pinakbet!** | This is the most delicious pinakbet! |
+| Ana | **Napudot ita.** | It's hot today. |
+| Ben | **Nagpudoten!** | It's so hot! |
+
+> 💡 Three ways to turn up the volume: **unay** (very), **ka-…-an** (the most) and **nag-…-en** (so …!). The linker **a** joins *kaimasan* to *pinakbet*.
+
 ## Check yourself
 
 1. Why is it **naimbag nga aldaw** but **naimbag a malem**?

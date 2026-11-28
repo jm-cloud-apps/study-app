@@ -24,7 +24,7 @@ only to fix a mistake.
 - [x] 5. **Production cards, lessons 6–10.** Same, for the middle lessons. Added 20 (L6 3, L7 4, L8 3, L9 4, L10 6); lesson 10 had none. Every Ilocano phrase is quoted verbatim from the lessons (script-checked); no built sentences this round. — PR #26
 - [x] 6. **Production cards, lessons 11–14.** Same, for the last lessons. Added 13: lesson 11 (questions) had almost none and got 8; lesson 12 got 3 (time, age, first visit); lesson 14 got 2 (bus/map, help/accident). Lesson 13 already had enough. All verbatim from the lessons. — PR #27
 - [x] 7. **Dialogues, lessons 1–5.** A 4–6 line dialogue per lesson, built only from that lesson's (and earlier lessons') phrases. Added a **Dialogue** table (Speaker | Ilocano | English, 6 lines) to lessons 3, 4 and 5, before Check yourself. Lesson 2 already had one ("Your first conversation"); lesson 1 teaches only three sentences, too few for a dialogue without new words, so it has none. Every sentence was script-checked as verbatim from that lesson or an earlier one; the one swap is *Itedmo ken ni Lola* (lesson 4's *Itedmo ken ni Ben*, with the name changed). — PR #28
-- [ ] 8. **Dialogues, lessons 6–10.** Same.
+- [x] 8. **Dialogues, lessons 6–10.** Same. Added a six-line Dialogue table to each of lessons 6–10, each with a 💡 note on what it practises (intensifiers, aspect, focus, negation, particles). All 35 sentences are verbatim from that lesson or an earlier one (script-checked); no swaps this round. — PR #29
 - [ ] 9. **Dialogues, lessons 11–14.** Same.
 - [ ] 10. **Cumulative review drills.** Speaking drills that mix lessons 1–4, 1–8 and 1–12, so recall isn't always cued by the lesson you just read.
 
