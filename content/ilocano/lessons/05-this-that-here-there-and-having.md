@@ -110,6 +110,21 @@ And answer with the words above: **Addadiay.** ("Over there.") **Addadtoy.** ("H
 
 > **Kukuam kadi daytoy?** — "Is this yours?" — **Wen, kukuak.** — "Yes, it's mine."
 
+## Dialogue
+
+Ben arrives at Ana's house.
+
+| Speaker | Ilocano | English |
+|---|---|---|
+| Ben | **Addadtoyak!** | I'm here! |
+| Ana | **Umayka ditoy.** | Come here. |
+| Ben | **Adda kape?** | Is there coffee? |
+| Ana | **Awan ti kape. Kukuam kadi daytoy?** | There's no coffee. Is this yours? |
+| Ben | **Wen, kukuak. Ayanna ti banio?** | Yes, it's mine. Where's the bathroom? |
+| Ana | **Addadiay.** | Over there. |
+
+> 💡 **adda** and **awan** answer each other: Ben asks whether coffee exists, and Ana denies it with **awan**, not *saan*.
+
 ## Check yourself
 
 1. Your friend across the table is holding a plate. Do you ask **Ania daytoy?** or **Ania dayta?**, and why?

@@ -95,6 +95,21 @@ When I do something to you, Ilocano fuses the two pronouns into one ending:
 
 You'll meet more of these combinations as you listen. Start with these two: you'll use both.
 
+## Dialogue
+
+Ben drops by Ana's house just as she's about to eat. Listen for the three kinds of "we".
+
+| Speaker | Ilocano | English |
+|---|---|---|
+| Ana | **Kumustaka?** | How are you? |
+| Ben | **Naimbag met, agyamanak. Sika?** | I'm fine too, thank you. And you? |
+| Ana | **Naimbag met. Mangantayo!** | Fine too. Let's eat (all of us)! |
+| Ben | **Nangankamin. Agyamanak.** | We've eaten already (my family, not you). Thank you. |
+| Ana | **Mapanta!** | Let's go, then (the two of us)! |
+| Ben | **Sige.** | OK. |
+
+> 💡 Three "we"s in six lines: **-tayo** invites everyone at the table, **-kami** leaves Ana out because she wasn't eating with Ben's family, and **-ta** is just the two of them.
+
 ## Check yourself
 
 1. Say "I'm tired" (*nabannog*) and "They're tired."
