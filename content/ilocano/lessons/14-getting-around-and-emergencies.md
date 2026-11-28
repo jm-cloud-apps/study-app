@@ -114,6 +114,21 @@ You can read almost all of these with what you've learned: **Masapulko** (need, 
 > **Agyamanak unay, apo. Agaluadkayo.** — "Thank you very much. Take care (all of you / respectfully)."
 > **Agpakadaakon.** — "I'm taking my leave now."
 
+## Dialogue
+
+Ana stops a woman on the street in Vigan to ask the way.
+
+| Speaker | Ilocano | English |
+|---|---|---|
+| Ana | **Manang, sadino ti terminal?** | Excuse me, ma'am, where's the terminal? |
+| Manang | **Dumiretsoka.** | Go straight ahead. |
+| Ana | **Adayo?** | Is it far? |
+| Manang | **Asideg laeng. Kumannawanka.** | It's just near. Turn right. |
+| Ana | **Agyamanak unay, apo.** | Thank you very much (respectfully). |
+| Manang | **Agaluadka.** | Take care. |
+
+> 💡 **Dumiretsoka** and **Kumannawanka** are *-um-* commands with **-ka**. **Adayo?** is a yes/no question made with rising intonation alone (lesson 11).
+
 ## Check yourself
 
 1. Tell a jeepney driver to stop just here, politely.
