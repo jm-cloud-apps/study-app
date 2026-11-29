@@ -23,6 +23,7 @@ into the content.
 - [x] 10. **Tagalog false-friend card for *kita*.** Lesson 13's false-friends table lists *kita*, but no card covers it. Added the card, and corrected lesson 13's row: Wiktionary gives Ilocano *kita* = kind/type, look/appearance, wages (not "to see", which is *kitaen*, attested in Wikipedia as *kitaemonto*). The "income" sense is shared, so it isn't a false friend. — PR #21
 
 ## Needs a native speaker
+Taking these to a relative? [Questions for a native Ilocano speaker](ilocano-native-speaker-questions.md) has one plain question per entry and what changes for each answer.
 
 Words a source gave but that look doubtful, or that no source confirmed. Kept out of the content until checked.
 
