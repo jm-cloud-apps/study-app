@@ -214,7 +214,7 @@ A topic can also carry reference pages, such as a one-page grammar summary, in `
 - **Exactly one `# H1`.** It's the page title and the label of its button on the topic page, beside the review sheet and the glossary.
 - It's rendered like a lesson (the same Markdown, reading width and "On this page" contents), but it isn't one: no read mark, no previous / next, and no Check yourself or Key takeaways expected.
 - The accuracy rules are the same as for a lesson. A reference page gathers what the lessons teach; it doesn't add to it.
-- The validator checks the filename, the H1 and the code fences. Restart `npm run dev` after adding a page.
+- The validator checks the filename, the H1 and the code fences. In a topic with an `accuracy.json` it also checks that the page's bold text and its `Ilocano`-column cells come from the lessons (section 7). Restart `npm run dev` after adding a page.
 
 ---
 
@@ -226,6 +226,38 @@ This is teaching material, so correctness is paramount:
 - **Never fabricate** a source, citation, command flag, or number. If you can't verify it, don't assert it.
 - If something is genuinely uncertain or version-dependent, **say so** in the lesson rather than guessing.
 - Keep examples **runnable and correct**. A copy-paste command that fails erodes trust.
+
+### The accuracy check for a language topic (`accuracy.json`)
+
+A language topic has a stricter rule: its lessons are the only source of the language. A dialogue, a speaking drill or a reference page may use only lines the lessons teach, word for word. `npm run validate:content` checks this for every topic that has a `content/<topic-id>/accuracy.json` file. Ilocano has one. Tagalog and the tech topics don't, so nothing changes for them until they add one.
+
+The file lists the topic's declared swaps (see below), and it can be empty (`{ "swaps": {} }`):
+
+```json
+{
+  "swaps": {
+    "Itedmo ken ni Lola.": "Lesson 4 teaches \"Itedmo ken ni Ben.\"; the name Ben is swapped for Lola, which lesson 4 also uses (\"Immay ni Lola.\")."
+  }
+}
+```
+
+With the file in place, the validator checks three things:
+
+| What | The rule |
+|---|---|
+| Dialogues | Every sentence in the language's column of a lesson's `## Dialogue` table (`\| Speaker \| Ilocano \| English \|`) appears in that lesson or an earlier one. |
+| Mixed Review drills | Drills are the `interview.json` items in category `Mixed Review`. The question names its range (`Mixed review, lessons 1–8: …`), and the answer has a `\| Step \| Ilocano \| English \| Lesson \|` table with one lesson per row, written `L4`. Every phrase appears in the lesson its row cites, every cited lesson is inside the range, and the drill cites at least three different lessons. |
+| Reference pages | Every `**bold**` segment on the page, and every cell in a column headed with the language's name (`Ilocano`), appears somewhere in the lessons. |
+
+How "appears" is decided:
+
+- **Word for word, in the lessons' teaching text.** `## Dialogue` sections are taken out first, so a dialogue can't vouch for itself or for another dialogue.
+- **Only the words count.** Both sides are compared with `*` dropped, `’` read as `'`, capitals ignored, and punctuation other than `'` and `-` read as a space. Matches are whole words, so **Agyamanak!** matches *Agyamanak.*, but *ti* doesn't match inside *iti*.
+- **Sentence by sentence.** A dialogue or drill cell with two sentences needs both. On a reference page, a segment that isn't found whole can be alternatives or a pattern (`**ako** / **-ak**`, `**ubing → ubbing**`); then each piece must be found on its own.
+- **A swap is the one allowed change:** a line that swaps in a name, number or noun the lessons teach. Declare each one under `swaps`. The key is the line exactly as written; the value is its source: the lesson, the original line, and where the new word comes from. List the same swaps in the PR. A swap that nothing uses is a warning, so the list only holds real swaps.
+- **English on a reference page.** Bold text quoted from a lesson passes whatever its language. New English emphasis takes underscores instead: write `__Read each row across__`, which renders bold too, and the check skips it. Italics aren't checked at all, so put the language's words in bold or in an `Ilocano` column, never only in italics.
+
+Each error names the file, the lesson and the line, and says what to change. `npm run test:content` runs the check's own tests, which plant an unsourced line and expect it to fail. CI runs both before the Pages deploy.
 
 ---
 
@@ -247,4 +279,5 @@ npm run validate:content
 - [ ] Tone matches the kind tutor voice; nothing is shaming or snarky.
 - [ ] All facts verified; no fabricated sources or commands.
 - [ ] For a language topic: new word tables use a glossary shape (section 6), and the validator's glossary count moved the way you expected.
+- [ ] For a topic with an `accuracy.json`: the validator's `accuracy` line ends in `0 problems`, and every new swap is declared with its source (section 7).
 - [ ] Ran `npm run dev` and confirmed the topic, every lesson, and the cards render.

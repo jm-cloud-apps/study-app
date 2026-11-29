@@ -52,6 +52,8 @@ jobs:
       - name: Validate content contract
         run: npm run validate:content
 
+      - run: npm run test:content
+
   build:
     needs: verify
     runs-on: ubuntu-latest
