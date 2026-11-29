@@ -76,9 +76,12 @@ export default function SearchPalette({ open, onClose }) {
     }
   }
 
+  // On a phone the palette takes the whole screen: a floating box with the
+  // keyboard up leaves room for about two results. From `sm` up it is the
+  // centred dialog it always was.
   return (
     <div
-      className="scrim fixed inset-0 z-50 flex items-start justify-center p-4 pt-[10vh] backdrop-blur-sm"
+      className="scrim fixed inset-0 z-50 flex items-stretch justify-center sm:items-start sm:p-4 sm:pt-[10vh] sm:backdrop-blur-sm"
       onMouseDown={onClose}
       role="presentation"
     >
@@ -88,9 +91,9 @@ export default function SearchPalette({ open, onClose }) {
         aria-label="Search StudyForge"
         onMouseDown={(e) => e.stopPropagation()}
         onKeyDown={onKeyDown}
-        className="flex max-h-[75vh] w-full max-w-2xl animate-rise flex-col overflow-hidden rounded-2xl border border-line/15 bg-surface shadow-2xl"
+        className="flex h-dvh w-full animate-rise flex-col overflow-hidden bg-surface sm:h-auto sm:max-h-[75vh] sm:max-w-2xl sm:rounded-2xl sm:border sm:border-line/15 sm:shadow-2xl"
       >
-        <div className="flex items-center gap-3 border-b border-line/10 px-4 py-3">
+        <div className="flex items-center gap-3 border-b border-line/10 px-4 py-2 sm:py-3">
           <span aria-hidden="true" className="text-muted">
             🔎
           </span>
@@ -100,17 +103,28 @@ export default function SearchPalette({ open, onClose }) {
             onChange={(e) => setQuery(e.target.value)}
             placeholder="Search lessons, cards and questions…"
             aria-label="Search"
-            className="w-full bg-transparent text-body outline-none placeholder:text-faint"
+            autoComplete="off"
+            autoCorrect="off"
+            autoCapitalize="none"
+            spellCheck={false}
+            enterKeyHint="go"
+            className="min-w-0 flex-1 bg-transparent py-2 text-lg text-body outline-none placeholder:text-faint sm:py-0 sm:text-base"
           />
           <button
             onClick={onClose}
-            className="rounded border border-line/15 px-1.5 py-0.5 font-mono text-[10px] text-faint hover:text-body"
+            className="-mr-2 shrink-0 rounded-lg px-2 py-2 text-sm font-medium text-brand-soft hover:bg-fill/5 sm:hidden"
+          >
+            Cancel
+          </button>
+          <button
+            onClick={onClose}
+            className="hidden shrink-0 rounded border border-line/15 px-1.5 py-0.5 font-mono text-[10px] text-faint hover:text-body sm:block"
           >
             esc
           </button>
         </div>
 
-        <div ref={listRef} className="min-h-0 flex-1 overflow-y-auto">
+        <div ref={listRef} className="min-h-0 flex-1 overflow-y-auto overscroll-contain">
           {query.trim() === '' ? (
             <p className="px-4 py-8 text-center text-sm text-muted">
               Searching {INDEX.length.toLocaleString()} lessons, cards and questions. Type a word you
@@ -130,11 +144,11 @@ export default function SearchPalette({ open, onClose }) {
                       data-active={i === active}
                       onMouseEnter={() => setActive(i)}
                       onClick={() => go(entry)}
-                      className={`flex w-full items-start gap-3 rounded-xl px-3 py-2.5 text-left transition ${
+                      className={`flex w-full items-start gap-3 rounded-xl px-3 py-3 text-left transition sm:py-2.5 ${
                         i === active ? 'bg-fill/10' : 'hover:bg-fill/5'
                       }`}
                     >
-                      <span aria-hidden="true" className="mt-0.5 text-base">
+                      <span aria-hidden="true" className="mt-0.5 text-lg sm:text-base">
                         {kind.icon}
                       </span>
                       <span className="min-w-0 flex-1">
@@ -144,11 +158,11 @@ export default function SearchPalette({ open, onClose }) {
                           </span>
                           <span className="text-[11px] text-faint">{entry.subtitle}</span>
                         </span>
-                        <span className="mt-0.5 line-clamp-2 block text-xs leading-relaxed text-muted">
+                        <span className="mt-0.5 line-clamp-2 block text-[13px] leading-relaxed text-muted sm:text-xs">
                           <Highlight text={snippetFor(entry, terms)} terms={terms} />
                         </span>
                       </span>
-                      <span className="mt-0.5 shrink-0 rounded-full bg-fill/5 px-2 py-0.5 text-[10px] text-faint">
+                      <span className="sr-only shrink-0 rounded-full bg-fill/5 text-[10px] text-faint sm:not-sr-only sm:mt-0.5 sm:px-2 sm:py-0.5">
                         {kind.label}
                       </span>
                     </button>
@@ -160,8 +174,8 @@ export default function SearchPalette({ open, onClose }) {
         </div>
 
         <div className="flex items-center gap-3 border-t border-line/10 px-4 py-2 text-[11px] text-faint">
-          <span>↑ ↓ to move</span>
-          <span>↵ to open</span>
+          <span className="hidden sm:inline">↑ ↓ to move</span>
+          <span className="hidden sm:inline">↵ to open</span>
           <span className="ml-auto">
             {results.length > 0 && `${results.length} result${results.length === 1 ? '' : 's'}`}
           </span>
