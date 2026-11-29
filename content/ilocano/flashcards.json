@@ -245,6 +245,14 @@
     ]
   },
   {
+    "q": "It's just you and a friend heading out. Say \"Let's go (the two of us)!\"",
+    "a": "**Mapanta!**\n**-ta** = we two (you and I): the \"we\" that is only you and the person you're talking to.",
+    "hint": "Which \"we\" is only two people?",
+    "tags": [
+      "pronouns"
+    ]
+  },
+  {
     "q": "Which marker does the jobs of both Tagalog *ang* and *ng*?",
     "a": "**ti** (plural **dagiti**). It marks the subject, the owner and the doer; **word order and the verb** tell them apart.",
     "hint": "Ilocano has fewer markers.",
@@ -463,6 +471,24 @@
     ]
   },
   {
+    "q": "You're visiting a friend. Ask \"Is there coffee?\"",
+    "a": "**Adda kape?**\n**adda** says something exists. If there isn't any, you'll hear **Awan ti kape.**",
+    "hint": "The word that says something exists.",
+    "tags": [
+      "existence",
+      "questions"
+    ]
+  },
+  {
+    "q": "Someone asks **Ayanna ti banio?** (\"Where's the bathroom?\"). Answer \"Over there.\" Then answer \"Here.\"",
+    "a": "**Addadiay.** · **Addadtoy.**\n**adda** joins with the words for here and there: **addadiay** = is over there, **addadtoy** = is here.",
+    "hint": "adda + over there / here",
+    "tags": [
+      "existence",
+      "deixis"
+    ]
+  },
+  {
     "q": "What prefix do most Ilocano adjectives start with?",
     "a": "**na-**: **napintas** (beautiful), **naimas** (delicious), **nalaing** (clever), **napudot** (hot). Exceptions include **dakkel** (big) and **bassit** (small).",
     "hint": "Two letters.",
@@ -652,6 +678,15 @@
     "hint": "Neutral verb + you",
     "tags": [
       "verbs"
+    ]
+  },
+  {
+    "q": "Say \"Let's rest a bit, the two of us.\"",
+    "a": "**Aginanata bassit.**\nThe neutral verb **aginana** (rest) + **-ta** (you and I) makes a \"let's\" for just the two of you.",
+    "hint": "Neutral verb + the two-person \"we\".",
+    "tags": [
+      "verbs",
+      "pronouns"
     ]
   },
   {
@@ -855,6 +890,15 @@
     ]
   },
   {
+    "q": "Check that your listener is following you: ask \"Do you understand?\"",
+    "a": "**Maawatam?**\n**maawatan** (understand) with **-mo** fused into **-am** (lesson 8). If they don't, they might say **Saanko a maawatan.**",
+    "hint": "The \"able to\" form of awatan, plus \"you\".",
+    "tags": [
+      "pseudo-verbs",
+      "questions"
+    ]
+  },
+  {
     "q": "What does the ending **-n** (*-en*, *-on*) add, as in **Nanganakon**?",
     "a": "\"**Already / now**\": **Nanganakon** = I've eaten already; **Mapantayon** = let's go now.",
     "hint": "A tiny time word.",
@@ -962,6 +1006,23 @@
     "tags": [
       "particles",
       "questions"
+    ]
+  },
+  {
+    "q": "The food is ready. Urge everyone to the table: \"Come on, let's eat!\"",
+    "a": "**Ala, mangantayon!**\n**Ala!** = come on (urging); **mangantayo** = let's eat, and **-n** adds \"now\".",
+    "hint": "An urging word + let's eat + now.",
+    "tags": [
+      "particles",
+      "phrases"
+    ]
+  },
+  {
+    "q": "A friend tells you some good news. Reply \"That's great, then!\"",
+    "a": "**Nasayaat ngarud!**\n**ngarud** draws a conclusion or agrees warmly: so, then, indeed.",
+    "hint": "The particle that draws a conclusion.",
+    "tags": [
+      "particles"
     ]
   },
   {
@@ -1210,6 +1271,15 @@
     ]
   },
   {
+    "q": "You arrive at an elder's house in the afternoon. Say \"Good afternoon\" respectfully, then call out \"I'm here!\"",
+    "a": "**Naimbag a malem, apo!** · **Addadtoyak!**\n**apo** at the end carries the respect; **Addadtoyak** is what you call out when you arrive.",
+    "hint": "Greeting + the word of respect; adda + here + I.",
+    "tags": [
+      "politeness",
+      "phrases"
+    ]
+  },
+  {
     "q": "What do **manong**, **manang** and **ading** mean?",
     "a": "Older brother/any older man, older sister/any older woman, younger sibling/anyone younger. Used warmly with strangers too.",
     "hint": "Ilocano words now used nationwide.",
@@ -1428,6 +1498,24 @@
     "hint": "Emergency phrases",
     "tags": [
       "emergency"
+    ]
+  },
+  {
+    "q": "Asking the way: ask \"Is it far?\" and answer \"It's just near.\"",
+    "a": "**Adayo?** · **Asideg laeng.**\n**Adayo.** (it's far) becomes a question with rising intonation alone (lesson 11); **laeng** = just.",
+    "hint": "far / near; your voice makes the question.",
+    "tags": [
+      "travel",
+      "questions"
+    ]
+  },
+  {
+    "q": "An older stranger has just shown you the way. Say \"Thank you very much\" respectfully.",
+    "a": "**Agyamanak unay, apo.**\n**unay** = very; **apo** at the end makes it respectful.",
+    "hint": "Thank you + very + the word of respect.",
+    "tags": [
+      "phrases",
+      "politeness"
     ]
   }
 ]
