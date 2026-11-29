@@ -3,6 +3,7 @@
     "q": "Where is Ilocano mainly spoken, and how big is it?",
     "a": "Northern Luzon: the Ilocos provinces, La Union, Abra and much of the Cagayan Valley. It's the **third most spoken native language** of the Philippines (about 8–9 million first-language speakers) and the lingua franca of the Cordillera.",
     "hint": "North of Manila, and more than one region.",
+    "lesson": 1,
     "tags": [
       "foundations"
     ]
@@ -11,6 +12,7 @@
     "q": "Is Ilocano a dialect of Tagalog?",
     "a": "No. They're **related but separate languages**: a Tagalog speaker can't follow an Ilocano conversation. The grammar machinery (predicate first, markers, focus) is similar, which helps a lot.",
     "hint": "Related is not the same as mutually intelligible.",
+    "lesson": 1,
     "tags": [
       "foundations",
       "tagalog"
@@ -20,6 +22,7 @@
     "q": "What is 'Samtoy'?",
     "a": "An old name Ilocanos use for their language, from **sao mi ditoy**, \"our language here\".",
     "hint": "Three words squeezed into one.",
+    "lesson": 1,
     "tags": [
       "foundations",
       "culture"
@@ -29,6 +32,7 @@
     "q": "How do you pronounce doubled consonants like the pp in **uppat** (four)?",
     "a": "**Hold them**: *oop-pat*, like the k-k in \"book-case\". Doubling changes meaning: **anak** (a child) vs **annak** (children).",
     "hint": "Don't skip the double.",
+    "lesson": 1,
     "tags": [
       "pronunciation"
     ]
@@ -37,6 +41,7 @@
     "q": "What does a hyphen inside a word like **nalam-ek** (cold) tell you?",
     "a": "It marks a **glottal stop**: the catch in \"uh-oh\". Say *nalam* + catch + *ek*.",
     "hint": "Think \"uh-oh\".",
+    "lesson": 1,
     "tags": [
       "pronunciation"
     ]
@@ -45,6 +50,7 @@
     "q": "Why is the letter **e** tricky in Ilocano?",
     "a": "In native words many speakers (especially outside the Ilocos provinces) say it as a central vowel English lacks; in the Ilocos and in Spanish loans it's a plain *e* as in \"bet\". Copy the speakers around you.",
     "hint": "It depends on region and on whether the word is a loan.",
+    "lesson": 1,
     "tags": [
       "pronunciation"
     ]
@@ -53,6 +59,7 @@
     "q": "What's the default word order of an Ilocano sentence?",
     "a": "**Predicate first, subject last**, with no verb \"to be\": **Napintas ni Ana** = beautiful / Ana = \"Ana is beautiful.\"",
     "hint": "The news leads.",
+    "lesson": 1,
     "tags": [
       "foundations",
       "syntax"
@@ -62,6 +69,7 @@
     "q": "Say \"Ana is beautiful\" and \"The food is delicious.\" Which word comes first?",
     "a": "**Napintas ni Ana.** · **Naimas ti taraon.**\nThe describing word (the predicate) comes first, then the subject with its marker.",
     "hint": "Predicate first, like Tagalog.",
+    "lesson": 1,
     "tags": [
       "foundations",
       "syntax"
@@ -71,6 +79,7 @@
     "q": "Lesson 1 check: Why does \"I'm hungry\" need only one word in Ilocano?",
     "a": "**Mabisinak**: *mabisin* + the ending *-ak*.\nLesson 1: pronouns are **tiny endings that stick to the first word**, and there's **no verb \"to be\"**, so nothing else is needed.",
     "hint": "Where does the \"I\" go, and is there an \"am\"?",
+    "lesson": 1,
     "tags": [
       "foundations",
       "syntax",
@@ -81,6 +90,7 @@
     "q": "How do you ask \"How are you?\" to one person, and to an elder or a group?",
     "a": "**Kumustaka?** to one person; **Kumustakayo?** to several people or politely to one older person.",
     "hint": "The pronoun ending changes.",
+    "lesson": 2,
     "tags": [
       "phrases",
       "politeness"
@@ -90,6 +100,7 @@
     "q": "Give a natural reply to **Kumustaka?**",
     "a": "**Naimbag met, agyamanak. Sika?** or **Mayat met, agyamanak. Sika?** — \"I'm fine too, thanks. And you?\"",
     "hint": "Good + too + thanks + you?",
+    "lesson": 2,
     "tags": [
       "phrases"
     ]
@@ -98,6 +109,7 @@
     "q": "Say \"Good morning\", \"Good afternoon\" and \"Good evening\".",
     "a": "**Naimbag a bigat**, **Naimbag a malem**, **Naimbag a rabii**. (And **Naimbag nga aldaw** = good day.)",
     "hint": "naimbag + linker + time of day.",
+    "lesson": 2,
     "tags": [
       "phrases"
     ]
@@ -106,6 +118,7 @@
     "q": "How do you say \"Thank you\" in Ilocano, and what's the heartfelt version?",
     "a": "**Agyamanak** (also spelled *agyamannak*); **Agyamanak unay** = thank you very much. **Dios ti agngina** (\"God will repay you\") is the deep, heartfelt thanks.",
     "hint": "One everyday, one religious.",
+    "lesson": 2,
     "tags": [
       "phrases",
       "politeness"
@@ -115,6 +128,7 @@
     "q": "What do **Wen** and **Saan** mean?",
     "a": "**Wen** = yes. **Saan** (spoken **Haan**) = **no**.",
     "hint": "Careful if you know Tagalog.",
+    "lesson": 2,
     "tags": [
       "phrases",
       "tagalog"
@@ -124,6 +138,7 @@
     "q": "Ask someone's name, and give yours.",
     "a": "**Ania ti naganmo?** → **Siak ni ___.** or **Ti naganko ket ___.**",
     "hint": "ania = what, nagan = name.",
+    "lesson": 2,
     "tags": [
       "phrases"
     ]
@@ -132,6 +147,7 @@
     "q": "How do you say \"I'm from Vigan\"?",
     "a": "**Taga-Vigan ak.** (Ask: **Taga-anoka?** — \"Where are you from?\")",
     "hint": "taga- + place.",
+    "lesson": 2,
     "tags": [
       "phrases"
     ]
@@ -140,6 +156,7 @@
     "q": "What does **Innakon** mean, and when do you say it?",
     "a": "\"I'm going now.\" A common goodbye. (**Inkamin** = we're going now.) The **-n** means \"now, already\".",
     "hint": "A goodbye with the 'already' ending.",
+    "lesson": 2,
     "tags": [
       "phrases",
       "particles"
@@ -149,6 +166,7 @@
     "q": "How do you say \"Excuse me\" (to get attention) and \"I'm sorry\"?",
     "a": "**Pakawanennak** (excuse me / forgive me) and **Dispensarennak** (I'm sorry).",
     "hint": "One from 'forgive', one from Spanish.",
+    "lesson": 2,
     "tags": [
       "phrases"
     ]
@@ -157,6 +175,7 @@
     "q": "Lesson 2 check: You meet three people at once in the afternoon. What do you say?",
     "a": "**Naimbag a malem! Kumustakayo?**\nLesson 2: **Naimbag a malem** is \"Good afternoon\", and **Kumustakayo?** is \"How are you?\" to several people, where **Kumustaka?** asks one person.",
     "hint": "The afternoon greeting, then \"How are you?\" for more than one person.",
+    "lesson": 2,
     "tags": [
       "phrases",
       "check-yourself"
@@ -166,6 +185,7 @@
     "q": "Lesson 2 check: Introduce yourself in two sentences: your name and where you're from.",
     "a": "**Siak ni ___. Taga-___ ak.** For example, **Siak ni Miguel. Taga-Vigan ak.** (\"I'm Miguel. I'm from Vigan.\")\nLesson 2: **siak** is the stand-alone \"I\", **ni** marks a person's name, and **Taga-** + a place means \"from\".",
     "hint": "The stand-alone \"I\" and the name marker; then taga- + your town.",
+    "lesson": 2,
     "tags": [
       "phrases",
       "check-yourself"
@@ -175,6 +195,7 @@
     "q": "What are the **-ak set** endings (the one the sentence is about)?",
     "a": "**-ak** I · **-ka** you · *(nothing)* he/she · **-ta** we two · **-tayo** we all · **-kami** we (not you) · **-kayo** you all/polite · **-da** they.",
     "hint": "Starts with -ak, -ka…",
+    "lesson": 3,
     "tags": [
       "pronouns"
     ]
@@ -183,6 +204,7 @@
     "q": "What is the -ak-set ending for \"he/she\"?",
     "a": "**Nothing at all.** **Nabannog** alone means \"He/she is tired\". Context tells you who.",
     "hint": "It's invisible.",
+    "lesson": 3,
     "tags": [
       "pronouns"
     ]
@@ -191,6 +213,7 @@
     "q": "What's the difference between **-ta**, **-tayo** and **-kami** (\"we\")?",
     "a": "**-ta** = you and me only; **-tayo** = all of us including you; **-kami** = us but **not** you.",
     "hint": "Who is included?",
+    "lesson": 3,
     "tags": [
       "pronouns"
     ]
@@ -199,6 +222,7 @@
     "q": "Why is \"my spouse\" **asawak** but \"my house\" **balayko**?",
     "a": "**-ko** and **-mo** shrink to **-k** and **-m** after a vowel (*asawa* ends in a vowel); after a consonant they stay whole (*balay*).",
     "hint": "Look at the last letter of the noun.",
+    "lesson": 3,
     "tags": [
       "pronouns",
       "possession"
@@ -208,6 +232,7 @@
     "q": "Give the stand-alone pronouns for I, you, he/she and they.",
     "a": "**siak**, **sika**, **isu / isuna**, **isuda**. (Also **dakami**, **datayo**, **data**, **dakayo**.)",
     "hint": "Used when the pronoun is the whole answer.",
+    "lesson": 3,
     "tags": [
       "pronouns"
     ]
@@ -216,6 +241,7 @@
     "q": "Where does a pronoun ending attach in a sentence?",
     "a": "To the **first word**, whatever it is: **Napanak** (I went) but **Saanak a napan** (I didn't go): the -ak jumped onto *saan*.",
     "hint": "Watch it move.",
+    "lesson": 3,
     "tags": [
       "pronouns",
       "negation"
@@ -225,6 +251,7 @@
     "q": "What do **kaniak** and **kenka** mean?",
     "a": "\"To/for me\" and \"to/for you\", the oblique forms. **Itedmo kaniak** = Give it to me.",
     "hint": "Used after giving or having.",
+    "lesson": 3,
     "tags": [
       "pronouns"
     ]
@@ -233,6 +260,7 @@
     "q": "Break down **Ay-ayatenka** (I love you).",
     "a": "**ayaten** (love someone, -en focus) in the ongoing form **ay-ayaten** + **-ka**, a fused \"I → you\" ending.",
     "hint": "Verb + combined pronoun.",
+    "lesson": 3,
     "tags": [
       "pronouns",
       "verbs"
@@ -242,6 +270,7 @@
     "q": "Say \"I'm hungry\", \"You're clever\" and \"They came.\"",
     "a": "**Mabisinak.** · **Nalaingka.** · **Immayda.**\nThe pronoun is an ending on the first word: **-ak** (I), **-ka** (you), **-da** (they).",
     "hint": "-ak set endings.",
+    "lesson": 3,
     "tags": [
       "pronouns"
     ]
@@ -250,6 +279,7 @@
     "q": "Say \"my house\", \"your name\" and \"your dog.\"",
     "a": "**balayko** · **naganmo** · **asom**\n**-ko / -mo** stay whole after a consonant and shrink to **-k / -m** after a vowel (*aso* → **asom**).",
     "hint": "-ko set endings; watch the last sound.",
+    "lesson": 3,
     "tags": [
       "pronouns",
       "possession"
@@ -259,6 +289,7 @@
     "q": "A host offers food to you and your companion. Say \"We've already eaten.\"",
     "a": "**Nangankamin.**\n**-kami** = we, not you (the host wasn't eating with you); **-n** = already.",
     "hint": "Which \"we\" leaves the listener out?",
+    "lesson": 3,
     "tags": [
       "pronouns",
       "politeness"
@@ -268,6 +299,7 @@
     "q": "Someone asks **Siasino ti napan?** (\"Who went?\"). Answer \"Me.\" Then say \"*You're* the clever one.\"",
     "a": "**Siak.** · **Sika ti nalaing.**\nStand-alone pronouns, for a one-word answer or for emphasis.",
     "hint": "siak, sika…",
+    "lesson": 3,
     "tags": [
       "pronouns"
     ]
@@ -276,6 +308,7 @@
     "q": "It's just you and a friend heading out. Say \"Let's go (the two of us)!\"",
     "a": "**Mapanta!**\n**-ta** = we two (you and I): the \"we\" that is only you and the person you're talking to.",
     "hint": "Which \"we\" is only two people?",
+    "lesson": 3,
     "tags": [
       "pronouns"
     ]
@@ -284,6 +317,7 @@
     "q": "Which marker does the jobs of both Tagalog *ang* and *ng*?",
     "a": "**ti** (plural **dagiti**). It marks the subject, the owner and the doer; **word order and the verb** tell them apart.",
     "hint": "Ilocano has fewer markers.",
+    "lesson": 4,
     "tags": [
       "markers",
       "tagalog"
@@ -293,6 +327,7 @@
     "q": "What does **iti** mark?",
     "a": "The **oblique**: place, direction, recipient (**iti eskuelaan** = to the school) and an **indefinite object** (**Nangan iti saba** = He ate a banana).",
     "hint": "to / at / some.",
+    "lesson": 4,
     "tags": [
       "markers"
     ]
@@ -301,6 +336,7 @@
     "q": "What's the difference between **ti saba** and **iti saba** after an actor-focus verb?",
     "a": "**ti saba** = *the* banana (definite); **iti saba** = *a* banana (indefinite).",
     "hint": "Markers carry 'the' vs 'a'.",
+    "lesson": 4,
     "tags": [
       "markers"
     ]
@@ -309,6 +345,7 @@
     "q": "Which markers go in front of a person's name?",
     "a": "**ni** in the core (**Napintas ni Ana**) and **ken ni** in the oblique (**Itedmo ken ni Ben**). Plurals: **da** / **kada**.",
     "hint": "Names get their own set.",
+    "lesson": 4,
     "tags": [
       "markers"
     ]
@@ -317,6 +354,7 @@
     "q": "Say \"the teacher's house\".",
     "a": "**ti balay ti maestra**: the owner takes **ti**, like English \"of\".",
     "hint": "house + marker + owner.",
+    "lesson": 4,
     "tags": [
       "markers",
       "possession"
@@ -326,6 +364,7 @@
     "q": "What do **ken**, **ket**, **ngem** and **wenno** mean?",
     "a": "**ken** = and (between nouns), **ket** = and (between clauses, also links a topic), **ngem** = but / than, **wenno** = or.",
     "hint": "Joining words.",
+    "lesson": 4,
     "tags": [
       "markers"
     ]
@@ -334,6 +373,7 @@
     "q": "How can Ilocano make a noun plural without **dagiti**?",
     "a": "By **doubling a sound** in the noun: **ubing → ubbing** (children), **lalaki → lallaki** (men), **anak → annak**.",
     "hint": "Gemination again.",
+    "lesson": 4,
     "tags": [
       "markers"
     ]
@@ -342,6 +382,7 @@
     "q": "Say \"The house is big\" and \"the dog's name.\"",
     "a": "**Dakkel ti balay.** · **ti nagan ti aso**\n**ti** marks both the subject and the owner.",
     "hint": "One core marker does both jobs.",
+    "lesson": 4,
     "tags": [
       "markers"
     ]
@@ -350,6 +391,7 @@
     "q": "Say \"Ben's dog is big.\"",
     "a": "**Dakkel ti aso ni Ben.**\n**ti** before the common noun (*aso*), **ni** before the name (*Ben*, the owner).",
     "hint": "Thing or name?",
+    "lesson": 4,
     "tags": [
       "markers",
       "possession"
@@ -359,6 +401,7 @@
     "q": "Say \"I bought (some) bread\" and \"I went to Vigan.\"",
     "a": "**Gimmatangak iti tinapay.** · **Napanak idiay Vigan.**\n**iti** = *a / some* thing after an actor verb; **idiay** for a named or distant place.",
     "hint": "iti for \"some\", idiay for a named place.",
+    "lesson": 4,
     "tags": [
       "markers"
     ]
@@ -367,6 +410,7 @@
     "q": "Say \"Give it to Ben\" and \"Grandma came.\"",
     "a": "**Itedmo ken ni Ben.** · **Immay ni Lola.**\n**ken ni** = to a named person; **ni** = a named person in the core.",
     "hint": "Names take ni / ken ni.",
+    "lesson": 4,
     "tags": [
       "markers"
     ]
@@ -375,6 +419,7 @@
     "q": "Say \"coffee and milk\" and \"coffee or tea.\"",
     "a": "**kape ken gatas** · **kape wenno tsaa**",
     "hint": "ken / wenno",
+    "lesson": 4,
     "tags": [
       "markers"
     ]
@@ -383,6 +428,7 @@
     "q": "What are the three words for \"this/that\"?",
     "a": "**daytoy** (near me), **dayta** (near **you**, the listener), **daydiay** (far from both).",
     "hint": "Three distances.",
+    "lesson": 5,
     "tags": [
       "deixis"
     ]
@@ -391,6 +437,7 @@
     "q": "Your friend is holding a plate. Do you ask **Ania daytoy?** or **Ania dayta?**",
     "a": "**Ania dayta?**: **dayta** is \"that, near you\", anchored to the listener.",
     "hint": "Whose side is it on?",
+    "lesson": 5,
     "tags": [
       "deixis"
     ]
@@ -399,6 +446,7 @@
     "q": "What do **ditoy**, **dita** and **idiay** mean?",
     "a": "here, there (by you), over there. **idiay** also means \"to/in\" a named or far place: **idiay Vigan**.",
     "hint": "Same three distances.",
+    "lesson": 5,
     "tags": [
       "deixis"
     ]
@@ -407,6 +455,7 @@
     "q": "How do you say \"Do you have a car?\"",
     "a": "**Adda kadi kotsem?**: **adda** (there is) + **kotse** + **-m** (your). There's no verb \"to have\".",
     "hint": "there-is + your car.",
+    "lesson": 5,
     "tags": [
       "existence"
     ]
@@ -415,6 +464,7 @@
     "q": "How do you say \"There's no coffee\", and why not use **saan**?",
     "a": "**Awan ti kape.** **awan** denies existence or having; **saan** negates verbs, adjectives and identities.",
     "hint": "The opposite of adda.",
+    "lesson": 5,
     "tags": [
       "existence",
       "negation"
@@ -424,6 +474,7 @@
     "q": "Ask \"Where's the bathroom?\"",
     "a": "**Ayanna ti banio?** (or the shorter **Ayan ti banio?**): **ayan** = location.",
     "hint": "ayan + its.",
+    "lesson": 5,
     "tags": [
       "existence",
       "questions"
@@ -433,6 +484,7 @@
     "q": "What does **Addadtoyak!** mean, and when do you say it?",
     "a": "\"I'm here!\": what you call out on arriving at someone's house. (**adda** + **ditoy** + **-ak**)",
     "hint": "adda + here + I.",
+    "lesson": 5,
     "tags": [
       "existence",
       "culture"
@@ -442,6 +494,7 @@
     "q": "How do you say \"mine\" and \"yours\"?",
     "a": "**kukuak** and **kukuam** (*kukua* = property + owner ending). **kukuana** = his/hers.",
     "hint": "property + -k / -m.",
+    "lesson": 5,
     "tags": [
       "possession"
     ]
@@ -450,6 +503,7 @@
     "q": "Say \"Come here\" and ask \"Is the book there (by you)?\"",
     "a": "**Umayka ditoy.** · **Adda dita ti libro?**\n**ditoy** = here (by me), **dita** = there (by you).",
     "hint": "here / there by you",
+    "lesson": 5,
     "tags": [
       "deixis"
     ]
@@ -458,6 +512,7 @@
     "q": "Your friend is holding something. Say \"This is delicious\" about your own plate, then \"That's mine\" about theirs.",
     "a": "**Naimas daytoy.** · **Kukuak dayta.**\n**daytoy** = near me; **dayta** = near the listener.",
     "hint": "Choose by who's holding it.",
+    "lesson": 5,
     "tags": [
       "deixis",
       "possession"
@@ -467,6 +522,7 @@
     "q": "Ask \"Is this yours?\" and answer \"Yes, it's mine.\"",
     "a": "**Kukuam kadi daytoy?** · **Wen, kukuak.**",
     "hint": "kukua + owner ending",
+    "lesson": 5,
     "tags": [
       "possession",
       "questions"
@@ -476,6 +532,7 @@
     "q": "Say \"Someone came\" and \"No one came.\"",
     "a": "**Adda ti immay.** · **Awan ti immay.**\n**adda / awan** also make \"someone\" and \"no one\".",
     "hint": "adda vs awan",
+    "lesson": 5,
     "tags": [
       "existence"
     ]
@@ -484,6 +541,7 @@
     "q": "Ask \"Where's Grandma?\" and, on the phone, \"Where are you?\"",
     "a": "**Ayanna ni Lola?** · **Ayanmo?**\n**ayan** (location) + an owner ending.",
     "hint": "ayan…",
+    "lesson": 5,
     "tags": [
       "existence",
       "questions"
@@ -493,6 +551,7 @@
     "q": "Say \"I have the key (on me)\" and \"I don't have it (on me).\"",
     "a": "**Adda ti tulbek kaniak.** · **Awan kaniak.**\nThe owner goes in the oblique (**kaniak**) for \"on me right now\".",
     "hint": "adda / awan + kaniak",
+    "lesson": 5,
     "tags": [
       "existence",
       "pronouns"
@@ -502,6 +561,7 @@
     "q": "You're visiting a friend. Ask \"Is there coffee?\"",
     "a": "**Adda kape?**\n**adda** says something exists. If there isn't any, you'll hear **Awan ti kape.**",
     "hint": "The word that says something exists.",
+    "lesson": 5,
     "tags": [
       "existence",
       "questions"
@@ -511,6 +571,7 @@
     "q": "Someone asks **Ayanna ti banio?** (\"Where's the bathroom?\"). Answer \"Over there.\" Then answer \"Here.\"",
     "a": "**Addadiay.** · **Addadtoy.**\n**adda** joins with the words for here and there: **addadiay** = is over there, **addadtoy** = is here.",
     "hint": "adda + over there / here",
+    "lesson": 5,
     "tags": [
       "existence",
       "deixis"
@@ -520,6 +581,7 @@
     "q": "What prefix do most Ilocano adjectives start with?",
     "a": "**na-**: **napintas** (beautiful), **naimas** (delicious), **nalaing** (clever), **napudot** (hot). Exceptions include **dakkel** (big) and **bassit** (small).",
     "hint": "Two letters.",
+    "lesson": 6,
     "tags": [
       "adjectives"
     ]
@@ -528,6 +590,7 @@
     "q": "Why is it **naimbag nga aldaw** but **naimbag a bigat**?",
     "a": "Working rule for the linker: **nga before a vowel** (*aldaw*), **a before a consonant** (*bigat*).",
     "hint": "Look at the next word's first letter.",
+    "lesson": 6,
     "tags": [
       "linker"
     ]
@@ -536,6 +599,7 @@
     "q": "Say \"a beautiful house\" two ways. Does the meaning change?",
     "a": "**napintas a balay** = **balay a napintas**. The words can swap places with the same linker **a** in the middle, and the meaning stays the same. Adjective-first is more common in speech.",
     "hint": "The linker sits between the two words, whichever comes first.",
+    "lesson": 6,
     "tags": [
       "linker",
       "adjectives"
@@ -545,6 +609,7 @@
     "q": "Say \"two houses\", \"three children\" and \"this house\". What joins each pair?",
     "a": "**dua a balay** · **tallo nga ubbing** · **daytoy a balay**. Numbers and demonstratives join their noun with the same linker as adjectives: **a** before a consonant, **nga** before a vowel (*ubbing* starts with a vowel).",
     "hint": "The same a / nga glue from lesson 6.",
+    "lesson": 12,
     "tags": [
       "linker",
       "numbers",
@@ -555,6 +620,7 @@
     "q": "How do you say \"very delicious\" and \"so delicious!\"?",
     "a": "**Naimas unay** (very) and **Nagimasen!** (*nag- + root + -en*: an exclamation).",
     "hint": "One word after, one wrap-around.",
+    "lesson": 6,
     "tags": [
       "adjectives"
     ]
@@ -563,6 +629,7 @@
     "q": "How do you form \"the most ___\"?",
     "a": "**ka- + root + -an**: **ti kaimasan** (the most delicious), **ti kapudotan** (the hottest).",
     "hint": "Wrap the root.",
+    "lesson": 6,
     "tags": [
       "adjectives",
       "comparison"
@@ -572,6 +639,7 @@
     "q": "Say \"I'm tired\".",
     "a": "**Nabannogak.**: the adjective **nabannog** + **-ak**. The adjective is the whole predicate.",
     "hint": "adjective + I.",
+    "lesson": 6,
     "tags": [
       "adjectives",
       "pronouns"
@@ -581,6 +649,7 @@
     "q": "Say \"It's hot today\", then, with feeling, \"It's so hot!\"",
     "a": "**Napudot ita.** · **Nagpudoten!**\n**na-** adjective for the plain statement; **nag-…-en** for the exclamation.",
     "hint": "na- vs nag-…-en",
+    "lesson": 6,
     "tags": [
       "adjectives"
     ]
@@ -589,6 +658,7 @@
     "q": "Say \"Your house is beautiful\" and \"a big problem.\"",
     "a": "**Napintas ti balaymo.** · **dakkel a problema**\nThe adjective can be the whole predicate, or join a noun with the linker **a**.",
     "hint": "Predicate first; linker before a consonant.",
+    "lesson": 6,
     "tags": [
       "adjectives",
       "linker"
@@ -598,6 +668,7 @@
     "q": "Say \"This is the most delicious pinakbet!\"",
     "a": "**Daytoy ti kaimasan a pinakbet!**\n**ka-** + *imas* + **-an** = the most delicious.",
     "hint": "ka-…-an",
+    "lesson": 6,
     "tags": [
       "adjectives",
       "comparison"
@@ -607,6 +678,7 @@
     "q": "What are the main actor-focus verb affixes?",
     "a": "**ag-** (agbasa, read), **-um-** (gumatang, buy), **mang-** (mangan, eat), and **ma-** for a few verbs (maturog, sleep; mapan, go).",
     "hint": "Four patterns.",
+    "lesson": 7,
     "tags": [
       "verbs"
     ]
@@ -615,6 +687,7 @@
     "q": "How do you make the **completed** form of ag-, mang- and ma- verbs?",
     "a": "Swap **m** for **n**: **ag- → nag-** (nagbasa), **mang- → nang-** (nangan), **ma- → na-** (napan, naturog).",
     "hint": "One letter changes.",
+    "lesson": 7,
     "tags": [
       "verbs",
       "aspect"
@@ -624,6 +697,7 @@
     "q": "What's the completed form of an **-um-** verb?",
     "a": "**-um-** becomes **-imm-**: **gumatang → gimmatang** (bought), **umay → immay** (came), **uminom → imminom** (drank).",
     "hint": "A double m.",
+    "lesson": 7,
     "tags": [
       "verbs",
       "aspect"
@@ -633,6 +707,7 @@
     "q": "How do you make the **ongoing** form (\"is doing\")?",
     "a": "**Double the first syllable of the root**: **agbasa → agbasbasa**, **gumatang → gumatgatang**, **agadal → agad-adal**.",
     "hint": "Reduplication.",
+    "lesson": 7,
     "tags": [
       "verbs",
       "aspect"
@@ -642,6 +717,7 @@
     "q": "How is the future shown in Ilocano?",
     "a": "There's no future form: use the **neutral verb + pronoun + -to** (**-nto** after a vowel): **Mapanakto** (I'll go), **Agawidkayonto** (you'll go home).",
     "hint": "An ending, after the pronoun.",
+    "lesson": 7,
     "tags": [
       "verbs",
       "aspect"
@@ -651,6 +727,7 @@
     "q": "How do you say \"Let's eat!\"",
     "a": "**Mangantayo!** (or **Mangantayon!**, \"let's eat now\"). Neutral verb + **-tayo**.",
     "hint": "Neutral verb + we-all.",
+    "lesson": 10,
     "tags": [
       "verbs",
       "phrases"
@@ -660,6 +737,7 @@
     "q": "What does **Nanganka?** mean, and how do you answer?",
     "a": "\"Have you eaten?\": a greeting as much as a question. Answer **Wen, nanganakon** (\"Yes, I've eaten already\").",
     "hint": "A very Filipino check-in.",
+    "lesson": 7,
     "tags": [
       "verbs",
       "culture"
@@ -669,6 +747,7 @@
     "q": "What's the feel difference between **ag-** and **-um-** on the same root?",
     "a": "**ag-** = repeated, lasting or deliberate; **-um-** = a single action or a change. **agtakder** (be standing) vs **tumakder** (stand up).",
     "hint": "Habit vs moment.",
+    "lesson": 7,
     "tags": [
       "verbs"
     ]
@@ -677,6 +756,7 @@
     "q": "Say \"I've read\", \"I'm reading\" and \"They bought (something).\"",
     "a": "**Nagbasaak.** · **Agbasbasaak.** · **Gimmatangda.**\nCompleted **nag-**; ongoing doubles the first syllable; **-um-** verbs take **-imm-** when completed.",
     "hint": "Completed, ongoing, completed -um-",
+    "lesson": 7,
     "tags": [
       "verbs",
       "aspect"
@@ -686,6 +766,7 @@
     "q": "Say \"I'll go\" and ask \"Will you buy (it)?\"",
     "a": "**Mapanakto.** · **Gumatangkanto?**\nThe future ending **-to** goes on the pronoun; after a vowel it's **-nto**.",
     "hint": "-to / -nto",
+    "lesson": 7,
     "tags": [
       "verbs",
       "aspect"
@@ -695,6 +776,7 @@
     "q": "Ask your family \"Are you (all) going home on Saturday?\"",
     "a": "**Agawidkayonto kadi intono Sabado?**\n*agawid* + **-kayo** (you all) + **-nto** (will) + **kadi** (question) + **intono Sabado**.",
     "hint": "agawid + you all + will",
+    "lesson": 7,
     "tags": [
       "verbs",
       "time"
@@ -704,6 +786,7 @@
     "q": "Tell one person \"Eat.\" Then tell the kids \"Go take a bath, all of you.\"",
     "a": "**Manganka.** · **Agdigoskayo.**\nA command is the neutral verb + **-ka** (one person) or **-kayo** (several).",
     "hint": "Neutral verb + you",
+    "lesson": 7,
     "tags": [
       "verbs"
     ]
@@ -712,6 +795,7 @@
     "q": "Say \"Let's rest a bit, the two of us.\"",
     "a": "**Aginanata bassit.**\nThe neutral verb **aginana** (rest) + **-ta** (you and I) makes a \"let's\" for just the two of you.",
     "hint": "Neutral verb + the two-person \"we\".",
+    "lesson": 7,
     "tags": [
       "verbs",
       "pronouns"
@@ -721,6 +805,7 @@
     "q": "Lesson 7 check: \"I came\" uses **umay**. What's the completed form, and why does it look so different?",
     "a": "**Immay** (\"came\").\nLesson 7: **umay** (to come) is the root *ay* with the infix **-um-**, and in the completed form **-um-** becomes **-imm-**, so *umay* → **immay**, just as *gumatang* → **gimmatang**.",
     "hint": "Which part of umay is the infix -um-, and what does that infix become in the completed form?",
+    "lesson": 7,
     "tags": [
       "verbs",
       "aspect",
@@ -731,6 +816,7 @@
     "q": "What do the focus affixes **-en**, **i-** and **-an** focus on?",
     "a": "**-en**: the thing affected (basaen, read it); **i-**: the thing given/put/said (ited, give it); **-an**: the person or place targeted (suratan, write to someone).",
     "hint": "Three kinds of 'thing'.",
+    "lesson": 8,
     "tags": [
       "focus",
       "verbs"
@@ -740,6 +826,7 @@
     "q": "What's the difference between **Nagbasaak iti libro** and **Binasak ti libro**?",
     "a": "Same event. The first focuses on **me** and the book is indefinite (*a* book); the second focuses on **the book** (definite), with me as the doer in the -ko set.",
     "hint": "Which noun is the spotlight?",
+    "lesson": 8,
     "tags": [
       "focus"
     ]
@@ -748,6 +835,7 @@
     "q": "How do you form the completed form of an **-en** verb?",
     "a": "Infix **-in-** and drop **-en**: **basaen → binasa**, **gatangen → ginatang**, **aramiden → inaramid**.",
     "hint": "An infix replaces the suffix.",
+    "lesson": 8,
     "tags": [
       "focus",
       "aspect"
@@ -757,6 +845,7 @@
     "q": "What happens when **-en** meets **-ko** or **-mo**?",
     "a": "They fuse: **-en + ko → -ek**, **-en + mo → -em**. **Ania ti aramidem?** = What are you doing?",
     "hint": "Not *aramidenmo*.",
+    "lesson": 8,
     "tags": [
       "focus",
       "pronouns"
@@ -766,6 +855,7 @@
     "q": "In **Dinalusak ti sala** (I cleaned the living room), what is the **-ak**?",
     "a": "Not the -ak \"I\" set: it's **-an + -ko** fused (\"by me\"). **-an + mo → -am**.",
     "hint": "The verb is a -an verb.",
+    "lesson": 8,
     "tags": [
       "focus",
       "pronouns"
@@ -775,6 +865,7 @@
     "q": "How do you say \"Give it to me\" and \"Help me\"?",
     "a": "**Itedmo kaniak.** (i- verb *ited*) and **Tulongannak.** (*tulongan* + fused \"you → me\").",
     "hint": "Two different foci.",
+    "lesson": 8,
     "tags": [
       "focus",
       "phrases"
@@ -784,6 +875,7 @@
     "q": "What's the completed form of **ited** (give) and **ibaga** (say)?",
     "a": "**inted** and **imbaga**: **i- → in-**, usually **im-** before *b/p*.",
     "hint": "i- becomes in-.",
+    "lesson": 8,
     "tags": [
       "focus",
       "aspect"
@@ -793,6 +885,7 @@
     "q": "Say \"I bought the coffee\" and \"Look at it!\"",
     "a": "**Ginatangko ti kape.** · **Kitaem!**\n**-en** focus: the thing affected is the focus; the doer takes the **-ko** set (**-ko**, **-m**).",
     "hint": "-en focus: the thing is the focus",
+    "lesson": 8,
     "tags": [
       "focus"
     ]
@@ -801,6 +894,7 @@
     "q": "Ask \"What are you doing?\" and say \"I'll do it.\"",
     "a": "**Ania ti aramidem?** · **Aramidek.**\nThe **-en** ending fuses with the doer: **-em** (by you), **-ek** (by me), as in lesson 8's table.",
     "hint": "-en meets -mo / -ko",
+    "lesson": 8,
     "tags": [
       "focus",
       "pronouns"
@@ -810,6 +904,7 @@
     "q": "Say \"Write to Grandma\" and \"Mom said that you should eat.\"",
     "a": "**Suratam ni Lola.** · **Imbaga ni Nanang a manganka.**\n**-an** focuses the receiver (*suratan*); **i-** the thing said (*ibaga* → completed **imbaga**).",
     "hint": "-an and i- verbs",
+    "lesson": 8,
     "tags": [
       "focus"
     ]
@@ -818,6 +913,7 @@
     "q": "Say \"I want coffee\" and \"I need help\".",
     "a": "**Kayatko ti kape.** and **Masapulko ti tulong.**: the wanter takes the **-ko** set.",
     "hint": "kayat / masapul + -ko.",
+    "lesson": 9,
     "tags": [
       "pseudo-verbs"
     ]
@@ -826,6 +922,7 @@
     "q": "How do you say \"I don't know\"?",
     "a": "**Diak ammo.**: **di** + **-k**. Never *diko*.",
     "hint": "di + I.",
+    "lesson": 9,
     "tags": [
       "pseudo-verbs",
       "negation"
@@ -835,6 +932,7 @@
     "q": "What does **maka-** do to a verb?",
     "a": "Makes it \"be able to\": **makaturog** (be able to sleep), **makasao** (be able to speak). Completed: **naka-**.",
     "hint": "Potential.",
+    "lesson": 9,
     "tags": [
       "pseudo-verbs",
       "verbs"
@@ -844,6 +942,7 @@
     "q": "Ask \"Do you speak Ilocano?\" and reply \"Just a little\".",
     "a": "**Agsasaoka iti Ilokano?** → **Bassit laeng.** (*agsasao* is the ongoing form of *agsao*, speak.)",
     "hint": "ongoing speak + you.",
+    "lesson": 9,
     "tags": [
       "pseudo-verbs",
       "phrases"
@@ -853,6 +952,7 @@
     "q": "Say \"I don't understand\" two ways.",
     "a": "**Saanko a maawatan.** or **Diak maawatan.**",
     "hint": "saan + linker, or di without.",
+    "lesson": 9,
     "tags": [
       "pseudo-verbs",
       "negation"
@@ -862,6 +962,7 @@
     "q": "What's the difference between **saan** and **di** as negatives?",
     "a": "**saan** (or *haan*) needs a linker: **Saanak a napan**. **di** doesn't: **Diak napan**. Both mean \"I didn't go\".",
     "hint": "One needs glue.",
+    "lesson": 9,
     "tags": [
       "negation"
     ]
@@ -870,6 +971,7 @@
     "q": "How do you make a negative command (\"don't …\")?",
     "a": "Put the pronoun on **di**: **Dika mapan** (Don't go), **Dikayo…** to several people. With a 'me' in it: **Dinak ig-igaman** (Don't touch me).",
     "hint": "di + the pronoun.",
+    "lesson": 9,
     "tags": [
       "negation",
       "phrases"
@@ -879,6 +981,7 @@
     "q": "What do **Saan pay** and **Awan ti problema** mean?",
     "a": "\"Not yet\" and \"No problem\".",
     "hint": "pay = yet; awan = there isn't.",
+    "lesson": 9,
     "tags": [
       "negation",
       "phrases"
@@ -888,6 +991,7 @@
     "q": "How do you politely refuse more food?",
     "a": "**Nanganakon, agyamanak.** (\"I've already eaten, thanks\"), or **Bassit laeng, apo** (\"just a little\") if refusing outright would be rude.",
     "hint": "Rarely a bare 'no'.",
+    "lesson": 9,
     "tags": [
       "culture",
       "politeness"
@@ -897,6 +1001,7 @@
     "q": "Say \"I want to eat\" and ask \"Do you want to come?\"",
     "a": "**Kayatko ti mangan.** · **Kayatmo ti umay?**\n**kayat** + **-ko / -mo**, then **ti** + the neutral verb.",
     "hint": "kayat + -ko set",
+    "lesson": 9,
     "tags": [
       "pseudo-verbs"
     ]
@@ -905,6 +1010,7 @@
     "q": "Say \"I can't speak Ilocano\" and \"I managed to buy a ticket.\"",
     "a": "**Diak makapagsao iti Ilokano.** · **Nakagatangak iti tiket.**\n**makapag-** / **maka-** = able to; completed **naka-** = managed to.",
     "hint": "maka- and naka-",
+    "lesson": 9,
     "tags": [
       "pseudo-verbs",
       "verbs"
@@ -914,6 +1020,7 @@
     "q": "Say \"I didn't go\" two ways.",
     "a": "**Saanak a napan.** · **Diak napan.**\n**saan** takes the linker; **di** doesn't. The **-ak** jumps onto the negative.",
     "hint": "saan vs di",
+    "lesson": 9,
     "tags": [
       "negation",
       "pronouns"
@@ -923,6 +1030,7 @@
     "q": "Say \"You're not a student\" and \"I'm not tired.\"",
     "a": "**Saanka nga estudiante.** · **Saanak a nabannog.**\nPronoun on **saan**, then the linker (**nga** before a vowel).",
     "hint": "saan + pronoun + linker",
+    "lesson": 9,
     "tags": [
       "negation"
     ]
@@ -931,6 +1039,7 @@
     "q": "Check that your listener is following you: ask \"Do you understand?\"",
     "a": "**Maawatam?**\n**maawatan** (understand) with **-mo** fused into **-am** (lesson 8). If they don't, they might say **Saanko a maawatan.**",
     "hint": "The \"able to\" form of awatan, plus \"you\".",
+    "lesson": 9,
     "tags": [
       "pseudo-verbs",
       "questions"
@@ -940,6 +1049,7 @@
     "q": "What does the ending **-n** (*-en*, *-on*) add, as in **Nanganakon**?",
     "a": "\"**Already / now**\": **Nanganakon** = I've eaten already; **Mapantayon** = let's go now.",
     "hint": "A tiny time word.",
+    "lesson": 10,
     "tags": [
       "particles"
     ]
@@ -948,6 +1058,7 @@
     "q": "What does **kadi** do?",
     "a": "Marks a **yes/no question**, like Tagalog *ba*: **Adda kadi kape?** = Is there coffee?",
     "hint": "Question particle.",
+    "lesson": 10,
     "tags": [
       "particles",
       "questions"
@@ -957,6 +1068,7 @@
     "q": "What does **man** do in **Itedmo man kaniak**?",
     "a": "**Softens a request**: \"Could you give it to me?\" instead of a flat command.",
     "hint": "A please-word.",
+    "lesson": 10,
     "tags": [
       "particles",
       "politeness"
@@ -966,6 +1078,7 @@
     "q": "What do **gayam**, **kano** and **ngata** mean?",
     "a": "**gayam** = so it turns out (*pala*); **kano** = reportedly (*daw*); **ngata** = maybe/probably (*yata*).",
     "hint": "How you know something.",
+    "lesson": 10,
     "tags": [
       "particles",
       "tagalog"
@@ -975,6 +1088,7 @@
     "q": "What do **ngamin** and **ngarud** mean?",
     "a": "**ngamin** = because, you see (gives a reason); **ngarud** = so, then, indeed (**Wen ngarud!** = Yes, of course!).",
     "hint": "Reason vs conclusion.",
+    "lesson": 10,
     "tags": [
       "particles"
     ]
@@ -983,6 +1097,7 @@
     "q": "What do **met**, **laeng** and **pay** mean?",
     "a": "**met** = too/also, and a softener; **laeng** = only, just; **pay** = still, yet, more (**Maysa pay** = one more).",
     "hint": "Small but constant.",
+    "lesson": 10,
     "tags": [
       "particles"
     ]
@@ -991,6 +1106,7 @@
     "q": "Where do particles go in the sentence?",
     "a": "**After the first word and its pronoun ending**: **Nabannogak met.** · **Nanganka kadin?**",
     "hint": "Same slot as the pronouns.",
+    "lesson": 10,
     "tags": [
       "particles",
       "syntax"
@@ -1000,6 +1116,7 @@
     "q": "Say \"Let's go now!\" and \"He's gone already.\"",
     "a": "**Mapantayon!** · **Napanen.**\nThe ending **-n** (*-en*, *-on*) adds \"now, already\".",
     "hint": "-n = now / already",
+    "lesson": 10,
     "tags": [
       "particles"
     ]
@@ -1008,6 +1125,7 @@
     "q": "Ask gently: \"Come here, please.\"",
     "a": "**Umayka man ditoy.**\n**man** softens a request.",
     "hint": "Which particle softens?",
+    "lesson": 10,
     "tags": [
       "particles",
       "politeness"
@@ -1017,6 +1135,7 @@
     "q": "Say \"I can't sleep. It's hot, you see.\"",
     "a": "**Saanak a makaturog. Napudot ngamin.**\n**ngamin** gives the reason: \"because, you see\".",
     "hint": "ngamin",
+    "lesson": 10,
     "tags": [
       "particles"
     ]
@@ -1025,6 +1144,7 @@
     "q": "You just found out where someone's from. Say \"Oh, you're from Vigan!\"",
     "a": "**Taga-Vigan ka gayam!**\n**gayam** = so it turns out (like Tagalog *pala*).",
     "hint": "Surprise particle",
+    "lesson": 10,
     "tags": [
       "particles"
     ]
@@ -1033,6 +1153,7 @@
     "q": "Pass on what you heard: \"Ben's coming, apparently.\" Then guess: \"He'll probably come.\"",
     "a": "**Umay kano ni Ben.** · **Umay ngata.**\n**kano** = reportedly (like *daw*); **ngata** = probably (like *yata*).",
     "hint": "kano / ngata",
+    "lesson": 10,
     "tags": [
       "particles"
     ]
@@ -1041,6 +1162,7 @@
     "q": "Ask \"Have you eaten yet?\" and answer \"Not yet, still not.\"",
     "a": "**Nanganka kadin?** · **Saan pay laeng.**\n**kadi** + **-n** = \"…yet?\"; **pay laeng** = still.",
     "hint": "kadi + -n",
+    "lesson": 10,
     "tags": [
       "particles",
       "questions"
@@ -1050,6 +1172,7 @@
     "q": "The food is ready. Urge everyone to the table: \"Come on, let's eat!\"",
     "a": "**Ala, mangantayon!**\n**Ala!** = come on (urging); **mangantayo** = let's eat, and **-n** adds \"now\".",
     "hint": "An urging word + let's eat + now.",
+    "lesson": 10,
     "tags": [
       "particles",
       "phrases"
@@ -1059,6 +1182,7 @@
     "q": "A friend tells you some good news. Reply \"That's great, then!\"",
     "a": "**Nasayaat ngarud!**\n**ngarud** draws a conclusion or agrees warmly: so, then, indeed.",
     "hint": "The particle that draws a conclusion.",
+    "lesson": 10,
     "tags": [
       "particles"
     ]
@@ -1067,6 +1191,7 @@
     "q": "Give the Ilocano for what, who, where (to), when, why, how, how much.",
     "a": "**Ania**, **Siasino**, **Sadino**, **Kaano**, **Apay**, **Kasano**, **Mano**. (**Ayan** = where something is.)",
     "hint": "Eight question words.",
+    "lesson": 11,
     "tags": [
       "questions"
     ]
@@ -1075,6 +1200,7 @@
     "q": "What does **Papanam?** mean, and how do you answer?",
     "a": "\"Where are you going?\": a friendly check-in. Answer lightly: **Idiay tiendaan** (to the market) or **Idiay laeng** (just over there).",
     "hint": "papanan + -m.",
+    "lesson": 11,
     "tags": [
       "questions",
       "culture"
@@ -1084,6 +1210,7 @@
     "q": "How do you ask \"When?\" about the past vs the future?",
     "a": "**Idi kaano?** (past) vs **Inton kaano?** (future).",
     "hint": "idi looks back, inton forward.",
+    "lesson": 11,
     "tags": [
       "questions",
       "time"
@@ -1093,6 +1220,7 @@
     "q": "What's **Aniat' naganmo?**",
     "a": "A spoken contraction of **Ania ti naganmo?**: \"What's your name?\"",
     "hint": "ania + ti.",
+    "lesson": 11,
     "tags": [
       "questions"
     ]
@@ -1101,6 +1229,7 @@
     "q": "Turn \"There's coffee\" and \"You're tired\" into yes/no questions.",
     "a": "**Adda kadi kape?** · **Nabannogka kadi?**\n**kadi** goes after the first word (and its ending); rising intonation alone also works.",
     "hint": "One small word",
+    "lesson": 11,
     "tags": [
       "questions",
       "particles"
@@ -1110,6 +1239,7 @@
     "q": "Ask \"Who's that?\" and \"When's the fiesta?\"",
     "a": "**Siasino dayta?** · **Kaano ti fiesta?**",
     "hint": "siasino / kaano",
+    "lesson": 11,
     "tags": [
       "questions"
     ]
@@ -1118,6 +1248,7 @@
     "q": "Ask \"Why did you come?\" and \"How do you know?\"",
     "a": "**Apay nga immayka?** · **Kasano nga ammom?**\nThe question word comes first, joined by the linker **nga**; the pronoun stays on the verb.",
     "hint": "Question word + nga",
+    "lesson": 11,
     "tags": [
       "questions",
       "linker"
@@ -1127,6 +1258,7 @@
     "q": "Ask \"Where are you from?\" and answer \"I'm from Laoag.\"",
     "a": "**Taga-anoka?** · **Taga-Laoag ak.**",
     "hint": "taga- = from",
+    "lesson": 11,
     "tags": [
       "questions",
       "phrases"
@@ -1136,6 +1268,7 @@
     "q": "Someone asks **Ania ti aramidem?** Answer \"Nothing, just resting.\"",
     "a": "**Awan, aginanaak laeng.**\n**awan** = nothing; **laeng** = just.",
     "hint": "awan … laeng",
+    "lesson": 11,
     "tags": [
       "questions",
       "phrases"
@@ -1145,6 +1278,7 @@
     "q": "Ask \"What's the Ilocano for 'thank you'?\" and \"What does 'bigat' mean?\"",
     "a": "**Ania ti Ilokano ti \"thank you\"?** · **Ania ti kayat a sawen ti \"bigat\"?**\nThe two questions that keep a conversation going while you learn.",
     "hint": "Ania ti…",
+    "lesson": 11,
     "tags": [
       "questions",
       "phrases"
@@ -1154,6 +1288,7 @@
     "q": "Ask \"Do you speak English?\" and \"Is there someone here who speaks English?\"",
     "a": "**Agsasaoka iti Inggles?** · **Adda kadi tao ditoy nga agsasao iti Inggles?**\n**agsasao** is the ongoing form of *agsao* (speak).",
     "hint": "agsasao…",
+    "lesson": 11,
     "tags": [
       "questions",
       "phrases"
@@ -1163,6 +1298,7 @@
     "q": "Ask \"How many children do you have?\" and answer \"Three.\"",
     "a": "**Mano ti annakmo?** · **Tallo.**\n**mano** = how many; **annak** = children (offspring) + **-mo**.",
     "hint": "mano + annak",
+    "lesson": 11,
     "tags": [
       "questions",
       "numbers",
@@ -1173,6 +1309,7 @@
     "q": "Count 1–5 in Ilocano.",
     "a": "**maysa, dua, tallo, uppat, lima.**",
     "hint": "Hold the doubles.",
+    "lesson": 12,
     "tags": [
       "numbers"
     ]
@@ -1181,6 +1318,7 @@
     "q": "Count 6–10 in Ilocano.",
     "a": "**innem, pito, walo, siam, sangapulo.**",
     "hint": "10 = one ten.",
+    "lesson": 12,
     "tags": [
       "numbers"
     ]
@@ -1189,6 +1327,7 @@
     "q": "How do you say 20, 100 and 1,000?",
     "a": "**duapulo**, **sangagasut**, **sangaribu**. (**sanga-** = one, before a unit.)",
     "hint": "two tens, one hundred, one thousand.",
+    "lesson": 12,
     "tags": [
       "numbers"
     ]
@@ -1197,6 +1336,7 @@
     "q": "Which number system do Ilocanos use to tell the time?",
     "a": "**Spanish**: **alas tres** (3 o'clock), **alas siete y medya** (7:30). *Tallo nga oras* would mean \"three hours\".",
     "hint": "Same as Tagalog.",
+    "lesson": 12,
     "tags": [
       "numbers",
       "time"
@@ -1206,6 +1346,7 @@
     "q": "Say \"yesterday\", \"now/today\" and \"tomorrow\".",
     "a": "**idi kalman**, **ita**, **intono bigat**.",
     "hint": "idi = past, intono = future.",
+    "lesson": 12,
     "tags": [
       "time"
     ]
@@ -1214,6 +1355,7 @@
     "q": "Say \"morning\", \"afternoon\" and \"night\", and use each in a greeting.",
     "a": "**bigat** · **malem** · **rabii**. **Naimbag a bigat / malem / rabii** (good morning / afternoon / evening). **Naimbag a rabii** doubles as \"good night\". **bigat** also turns up in **intono bigat** (tomorrow).",
     "hint": "The greetings are naimbag a + the part of the day.",
+    "lesson": 12,
     "tags": [
       "time",
       "phrases"
@@ -1223,6 +1365,7 @@
     "q": "Say \"week\", \"month\" and \"year\", then \"three weeks\".",
     "a": "**lawas** · **bulan** (also \"moon\") · **tawen**. A number joins its noun with the linker: **tallo a lawas** (three weeks), **dua a bulan** (two months).",
     "hint": "Number + a / nga + noun, as in dua a balay.",
+    "lesson": 12,
     "tags": [
       "time",
       "numbers"
@@ -1232,6 +1375,7 @@
     "q": "Say \"last Monday\", \"on Saturday\" (coming) and \"next week\". What does each front word do?",
     "a": "**idi Lunes** · **intono Sabado** · **intono umay a lawas** (*the coming week*). **idi** looks back to the past; **intono** (short form **inton**) looks forward. The days of the week are Spanish.",
     "hint": "idi = past, intono = future.",
+    "lesson": 12,
     "tags": [
       "time"
     ]
@@ -1240,6 +1384,7 @@
     "q": "Say \"I'll go home on Saturday\".",
     "a": "**Agawidakto intono Sabado.** **agawid** (go home) + **-ak** (I) + **-to** (will), then **intono Sabado** (this coming Saturday). Pronoun first, then **-to**.",
     "hint": "Same build as Mapanakto (I'll go).",
+    "lesson": 12,
     "tags": [
       "time",
       "aspect"
@@ -1249,6 +1394,7 @@
     "q": "Ask \"How much is this?\" and react \"That's expensive!\"",
     "a": "**Mano daytoy?** → **Nangina met!** (Then: **Adda kadi nalaklaka?** = Is there a cheaper one?)",
     "hint": "mano = how much.",
+    "lesson": 12,
     "tags": [
       "numbers",
       "phrases"
@@ -1258,6 +1404,7 @@
     "q": "Ask \"What time is it now?\" and answer \"Two o'clock.\"",
     "a": "**Ania nga oras ita?** · **Alas dos.**\nClock time uses Spanish numbers.",
     "hint": "alas + Spanish number",
+    "lesson": 12,
     "tags": [
       "time",
       "numbers"
@@ -1267,6 +1414,7 @@
     "q": "Ask \"How old are you?\"",
     "a": "**Mano ti tawenmo?**\nLiterally \"how many are your years?\" (*tawen* = year).",
     "hint": "mano + tawen",
+    "lesson": 12,
     "tags": [
       "numbers",
       "questions"
@@ -1276,6 +1424,7 @@
     "q": "Say \"This is my first visit.\"",
     "a": "**Daytoy ti umuna a panagbisitak.**\n**umuna** = first, joined to the noun by the linker **a**.",
     "hint": "umuna a…",
+    "lesson": 12,
     "tags": [
       "numbers",
       "phrases"
@@ -1285,6 +1434,7 @@
     "q": "What is **apo** used for?",
     "a": "**Respect**, like Tagalog *po*: **Wen, apo**, **Agyamanak, apo**. It also means **grandchild**, and is a title of honour (**Apo Dios**).",
     "hint": "Three meanings.",
+    "lesson": 13,
     "tags": [
       "politeness",
       "culture"
@@ -1294,6 +1444,7 @@
     "q": "How else do you show respect to one older person?",
     "a": "Use the **plural kayo** instead of ka: **Kumustakayo, apo?** (a T-V distinction, like *usted*).",
     "hint": "Plural for one.",
+    "lesson": 13,
     "tags": [
       "politeness"
     ]
@@ -1302,6 +1453,7 @@
     "q": "Greet your grandmother respectfully in the morning, and ask how she is.",
     "a": "**Naimbag a bigat, apo! Kumustakayo?** **apo** carries the respect, and the plural **-kayo** for one elder adds more, like Spanish *usted*.",
     "hint": "Two signals of respect: apo, and kayo for one person.",
+    "lesson": 13,
     "tags": [
       "politeness",
       "family",
@@ -1312,6 +1464,7 @@
     "q": "You arrive at an elder's house in the afternoon. Say \"Good afternoon\" respectfully, then call out \"I'm here!\"",
     "a": "**Naimbag a malem, apo!** · **Addadtoyak!**\n**apo** at the end carries the respect; **Addadtoyak** is what you call out when you arrive.",
     "hint": "Greeting + the word of respect; adda + here + I.",
+    "lesson": 13,
     "tags": [
       "politeness",
       "phrases"
@@ -1321,6 +1474,7 @@
     "q": "What do **manong**, **manang** and **ading** mean?",
     "a": "Older brother/any older man, older sister/any older woman, younger sibling/anyone younger. Used warmly with strangers too.",
     "hint": "Ilocano words now used nationwide.",
+    "lesson": 13,
     "tags": [
       "culture",
       "family"
@@ -1330,6 +1484,7 @@
     "q": "What do **kabsat**, **uliteg**, **ikit** and **kasinsin** mean?",
     "a": "sibling, uncle, aunt, cousin.",
     "hint": "Family words.",
+    "lesson": 13,
     "tags": [
       "family"
     ]
@@ -1338,6 +1493,7 @@
     "q": "Say \"mother\", \"father\", \"child\" and \"spouse\".",
     "a": "**nanang** · **tatang** · **anak** · **asawa**. With \"my\": **nanangko**, **tatangko** (consonant, so **-ko**), **anakko**, **asawak** (vowel, so **-k**).",
     "hint": "The -k / -ko rule from lesson 3.",
+    "lesson": 13,
     "tags": [
       "family",
       "vocabulary"
@@ -1347,6 +1503,7 @@
     "q": "What do **lakay** and **baket** mean? How do you say \"my husband\"?",
     "a": "**lakay** = old man, and affectionately **husband**; **baket** = old woman, and affectionately **wife**. \"My husband\" is **ni lakayko**; \"my wife\" is **ni baketko**.",
     "hint": "Both end in a consonant, so they take -ko.",
+    "lesson": 13,
     "tags": [
       "family",
       "vocabulary"
@@ -1356,6 +1513,7 @@
     "q": "Give three uses of **apo**.",
     "a": "1. **Respect**, like Tagalog *po*: **Wen, apo.** 2. **grandchild**. 3. Affectionately, a **grandparent**, and as a title of honour (**Apo Dios**). Context tells you which.",
     "hint": "Respect, grandchild, grandparent.",
+    "lesson": 13,
     "tags": [
       "family",
       "politeness"
@@ -1365,6 +1523,7 @@
     "q": "Name three Ilocano dishes.",
     "a": "**pinakbet** (vegetables with bagoong), **dinengdeng** (vegetable broth), **bagnet** (crispy pork), also **Vigan longganisa**, **empanada**, and **basi** (sugarcane wine).",
     "hint": "Ilocos food is famous.",
+    "lesson": 13,
     "tags": [
       "culture"
     ]
@@ -1373,6 +1532,7 @@
     "q": "What are the Ilocano meanings of **bigat**, **sabong** and **mano**?",
     "a": "**bigat** = morning (not 'heavy'), **sabong** = flower (not 'cockfight'), **mano** = how much/many (not the blessing gesture).",
     "hint": "False friends with Tagalog.",
+    "lesson": 13,
     "tags": [
       "tagalog",
       "vocabulary"
@@ -1382,6 +1542,7 @@
     "q": "What does **kita** mean in Ilocano, and why can it trip up a Tagalog speaker?",
     "a": "In Ilocano, **kita** means **kind, type** or **look, appearance** (and also \"wages\"), and it's the root of **kitaen** (see it). In Tagalog, **kita** is mostly the pronoun pair \"I … you\" (*Mahal kita*). Only the \"wages / income\" sense is shared.",
     "hint": "Ilocano: kind, look. Tagalog: I-you.",
+    "lesson": 13,
     "tags": [
       "tagalog",
       "vocabulary"
@@ -1391,6 +1552,7 @@
     "q": "What is **Biag ni Lam-ang**?",
     "a": "\"The Life of Lam-ang\": the Ilocano epic, whose hero talks at birth and is brought back to life by his rooster and dog.",
     "hint": "An epic.",
+    "lesson": 13,
     "tags": [
       "culture"
     ]
@@ -1399,6 +1561,7 @@
     "q": "How do you say \"bigger\", \"cheaper\" and \"Their house is bigger than ours\"?",
     "a": "Double the root's first syllable: **dakdakkel** (bigger), **nalaklaka** (cheaper). **Dakdakkel ti balayda ngem ti balaymi.** (**ngem** = than)",
     "hint": "The same doubling as ongoing verbs.",
+    "lesson": 6,
     "tags": [
       "adjectives",
       "comparison"
@@ -1408,6 +1571,7 @@
     "q": "How do you say \"Please\" and \"Nice to meet you\"?",
     "a": "**Pangngaasim** / **Pangngaasiyo** (please, to one / politely), and **Naragsakak a maam-ammoka** (nice to meet you).",
     "hint": "naragsak = happy.",
+    "lesson": 2,
     "tags": [
       "phrases",
       "politeness"
@@ -1417,6 +1581,7 @@
     "q": "Ask \"How do I get to the market?\"",
     "a": "**Kasano ti mapan idiay tiendaan?**",
     "hint": "kasano = how; mapan = go.",
+    "lesson": 14,
     "tags": [
       "travel",
       "questions"
@@ -1426,6 +1591,7 @@
     "q": "What do **Dumiretsoka**, **Kumannigidka** and **Kumannawanka** mean?",
     "a": "Go straight ahead, turn left, turn right. Each is an **-um-** verb used as a command with **-ka**.",
     "hint": "Directions.",
+    "lesson": 14,
     "tags": [
       "travel",
       "verbs"
@@ -1435,6 +1601,7 @@
     "q": "How do you stop a jeepney to get off?",
     "a": "**Para!** (friendlier: **Para, manong!**), and **Ditoy laeng** = just here.",
     "hint": "One word, used nationwide.",
+    "lesson": 14,
     "tags": [
       "travel"
     ]
@@ -1443,6 +1610,7 @@
     "q": "Ask \"How much is the fare to Vigan?\"",
     "a": "**Manu ti plete inggana idiay Vigan?** (*plete* = fare, *inggana* = until/up to)",
     "hint": "manu = mano.",
+    "lesson": 14,
     "tags": [
       "travel",
       "numbers"
@@ -1452,6 +1620,7 @@
     "q": "What does **Alaekon** mean, and how is it built?",
     "a": "\"I'll take it (now).\" **alaen** (take it) + **-k** fused to **-ek** + **-on** (now).",
     "hint": "-en verb + me + already.",
+    "lesson": 14,
     "tags": [
       "phrases",
       "focus"
@@ -1461,6 +1630,7 @@
     "q": "Shopping: say \"One more\", \"I'm done\" and \"I don't want it\".",
     "a": "**Maysa pay.** (one more: *maysa* = one, *pay* = still, more) · **Nalpasakon.** (I'm done now: **-ak** = I, **-on** = now) · **Diak kayat.** (I don't want it: **di** + *-ko* = **diak**, lesson 9).",
     "hint": "Each one reuses a piece you know: pay, -ak + -on, diak.",
+    "lesson": 14,
     "tags": [
       "phrases",
       "travel",
@@ -1471,6 +1641,7 @@
     "q": "At a carinderia: ask what they have, order something, and ask the total.",
     "a": "**Ania ti adda?** (what is there?) · **Kayatko ti ___.** (I'd like ___) · **Mano amin?** (how much altogether?: *mano* = how much, *amin* = all). Pointing at a pot and saying **Daytoy** (this one) works too.",
     "hint": "ania = what; amin = all.",
+    "lesson": 14,
     "tags": [
       "phrases",
       "travel",
@@ -1481,6 +1652,7 @@
     "q": "Say \"Help!\", \"Look out!\" and \"I'm lost\".",
     "a": "**Tulong!** · **Agannadka!** · **Naiyaw-awanak.**",
     "hint": "Emergency phrases.",
+    "lesson": 14,
     "tags": [
       "emergency"
     ]
@@ -1489,6 +1661,7 @@
     "q": "Say \"I'm sick\" and \"I need a doctor\".",
     "a": "**Agsakitak.** and **Masapulko ti doktor.**",
     "hint": "ag- + sakit; masapul + -ko.",
+    "lesson": 14,
     "tags": [
       "emergency"
     ]
@@ -1497,6 +1670,7 @@
     "q": "How do you say \"My head hurts\"?",
     "a": "**Agsakit ti ulok.** The pattern **Agsakit ti ___ + my** works for any body part. \"My\" follows the -ko rule: **-k** after a vowel (*ulok*), **-ko** after a consonant (*tianko*).",
     "hint": "ulo = head.",
+    "lesson": 14,
     "tags": [
       "emergency",
       "pronouns"
@@ -1506,6 +1680,7 @@
     "q": "Say \"My tooth hurts\" and \"My stomach hurts\". Why does one end in -ko?",
     "a": "**Agsakit ti ngipenko.** · **Agsakit ti tianko.** Both *ngipen* (tooth) and *tian* (belly, stomach) end in a consonant, so \"my\" stays whole as **-ko**. After a vowel it shrinks to **-k**: **Agsakit ti matak** (my eye hurts).",
     "hint": "Lesson 3: -ko after a consonant, -k after a vowel.",
+    "lesson": 14,
     "tags": [
       "emergency",
       "pronouns",
@@ -1516,6 +1691,7 @@
     "q": "How do you say \"Take care\" and the formal \"Goodbye\"?",
     "a": "**Agaluadka** (to one; **Agaluadkayo** to several or politely) and **Agpakadaakon** (\"I'm taking my leave now\").",
     "hint": "Leaving politely.",
+    "lesson": 14,
     "tags": [
       "phrases",
       "politeness"
@@ -1525,6 +1701,7 @@
     "q": "At a bus stop, ask \"Where does this bus go?\" Then ask \"Can you show me where it is on the map?\"",
     "a": "**Sadino ti papanan daytoy a bus?** · **Mabalin nga pakitam kaniak ayanna idiay mapa?**",
     "hint": "sadino… / mabalin…",
+    "lesson": 14,
     "tags": [
       "travel",
       "questions"
@@ -1534,6 +1711,7 @@
     "q": "Say \"I need your help\" and \"I've had an accident.\"",
     "a": "**Kasapulak ti tulongmo.** · **Naaksidenteak.**",
     "hint": "Emergency phrases",
+    "lesson": 14,
     "tags": [
       "emergency"
     ]
@@ -1542,6 +1720,7 @@
     "q": "Asking the way: ask \"Is it far?\" and answer \"It's just near.\"",
     "a": "**Adayo?** · **Asideg laeng.**\n**Adayo.** (it's far) becomes a question with rising intonation alone (lesson 11); **laeng** = just.",
     "hint": "far / near; your voice makes the question.",
+    "lesson": 14,
     "tags": [
       "travel",
       "questions"
@@ -1551,6 +1730,7 @@
     "q": "An older stranger has just shown you the way. Say \"Thank you very much\" respectfully.",
     "a": "**Agyamanak unay, apo.**\n**unay** = very; **apo** at the end makes it respectful.",
     "hint": "Thank you + very + the word of respect.",
+    "lesson": 14,
     "tags": [
       "phrases",
       "politeness"

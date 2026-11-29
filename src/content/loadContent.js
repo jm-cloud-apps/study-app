@@ -3,7 +3,7 @@
 // A topic is just a folder containing:
 //   topic.json          metadata { id, title, emoji, blurb, order, accent? }
 //   lessons/*.md        Markdown lessons (ordered by their NN- filename prefix)
-//   flashcards.json     array of { q, a, hint?, tags? }  (progress is keyed by q)
+//   flashcards.json     array of { q, a, hint?, tags?, lesson? }  (progress is keyed by q)
 //   interview.json      array of { q, a, category?, tags? }  (mock interview Q&A,
 //                       or exam practice tasks — see topic.json's interview* fields)
 //   reference/*.md      optional reference pages (a grammar summary, say), each

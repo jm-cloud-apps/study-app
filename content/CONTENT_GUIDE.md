@@ -112,10 +112,19 @@ An array of card objects:
 | `a` | yes | The answer (back). Complete but concise; `\n` renders as a line break. |
 | `hint` | optional | Shown under the question to scaffold recall. |
 | `tags` | optional | Labels that power the flashcards page's **Focus** filter: a tag on 3+ cards (but not on every card) becomes a chip learners can study by. Use a few consistent tags per topic (e.g. an exam or sub-area), not a unique tag per card. |
+| `lesson` | optional | The number of the lesson that **teaches** the card: a whole number from 1 to the topic's lesson count. When every card in a deck has one, the deck's setup page offers a **Lessons 1–N** range (see below). |
 
 ### Adding, reordering and editing cards
 
-Progress is tied to the **question text**, not the card's position, so you can add cards anywhere in the deck and reorder freely without touching anyone's progress. Changing a card's `q` makes it a new card (its progress starts again), while edits to `a`, `hint` and `tags` keep it. Capitalisation and whitespace changes to `q` don't count.
+Progress is tied to the **question text**, not the card's position, so you can add cards anywhere in the deck and reorder freely without touching anyone's progress. Changing a card's `q` makes it a new card (its progress starts again), while edits to `a`, `hint`, `tags` and `lesson` keep it. Capitalisation and whitespace changes to `q` don't count.
+
+### `lesson`: reviewing up to the lesson you're on
+
+A deck whose cards all carry `lesson` gets a **Lessons 1–N** picker in the setup page's Options, so a learner can review everything up to the lesson they've reached. It narrows the deck before the Focus filter, the counts and the tricky cards, and it's remembered per topic on that device. **Ilocano** has it on every card.
+
+- **The lesson that teaches it, not the first lesson it touches.** A card belongs to the latest lesson whose material it needs, so "up to lesson 5" never deals a word from lesson 9. If a lesson 7 card's answer also shows a form lesson 10 teaches, it's a lesson 10 card.
+- **All or nothing per deck.** The picker appears only when every card has a `lesson`, so a new card in such a deck needs one too. The validator errors on a `lesson` that isn't a whole number in range, and warns when some cards have one and others don't.
+- Changing a card's `lesson` doesn't touch its progress.
 
 ### Card text: what renders, and what doesn't
 
