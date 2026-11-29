@@ -5,6 +5,7 @@ import { orderForSession, trickyForSession, gradeCard, getCardStats, TRICKY_MISS
 import { encouragement } from '../lib/encouragement.js'
 import CardText from '../components/CardText.jsx'
 import { topTags, filterByTags } from '../lib/tags.js'
+import { useLessonRange, filterByLesson, whereYouAre } from '../lib/lessonRange.js'
 import { useSwipe } from '../lib/useSwipe.js'
 import { useStuckToBottom } from '../lib/useStuck.js'
 
@@ -28,12 +29,23 @@ export default function FlashcardsPage() {
   // and an unfinishable session is one you don't start. A cap turns it into
   // something you can actually sit down and complete.
   const [limit, setLimit] = useState(DEFAULT_LIMIT)
+  // "Lessons 1–N" comes first: for a deck whose cards all carry `lesson`, it
+  // narrows the deck to what you've reached before Focus, the counts, the
+  // tricky cards or the session see it. Remembered per topic on this device.
+  const range = useLessonRange(topic, deck)
+  const rangeDeck = useMemo(
+    () => (range.narrowed ? filterByLesson(deck, range.upTo) : deck),
+    [deck, range.narrowed, range.upTo],
+  )
   // Focus tags narrow the deck to one slice of a topic (e.g. only the CKS
   // cards). Empty means the whole deck. Reset when you move to another topic,
   // whose tags are different words.
   const [focus, setFocus] = useState([])
   useEffect(() => setFocus([]), [topicId])
-  const activeDeck = useMemo(() => filterByTags(deck, focus), [deck, focus])
+  const tags = useMemo(() => topTags(rangeDeck), [rangeDeck])
+  // A chip the lesson range has taken away can't stay selected out of sight.
+  const liveFocus = useMemo(() => focus.filter((t) => tags.some((x) => x.tag === t)), [focus, tags])
+  const activeDeck = useMemo(() => filterByTags(rangeDeck, liveFocus), [rangeDeck, liveFocus])
   const gradeRef = useRef(() => {})
 
   // `mode` is 'due', 'any' or 'tricky'. A tricky session deals only the cards
@@ -150,8 +162,11 @@ export default function FlashcardsPage() {
         title={title}
         deck={deck}
         activeDeck={activeDeck}
-        focus={focus}
+        tags={tags}
+        focus={liveFocus}
         onFocusChange={setFocus}
+        range={range}
+        lessons={topic?.lessons || []}
         topicId={topicId}
         onStart={startSession}
         limit={limit}
@@ -161,7 +176,11 @@ export default function FlashcardsPage() {
   }
 
   if (session.index >= session.cards.length) {
-    const slice = [...focus, ...(session.mode === 'tricky' ? ['tricky cards'] : [])]
+    const slice = [
+      ...(range.narrowed ? [rangeLabel(range.upTo)] : []),
+      ...liveFocus,
+      ...(session.mode === 'tricky' ? ['tricky cards'] : []),
+    ]
     return (
       <SummaryScreen
         title={slice.length ? `${title} (${slice.join(', ')})` : title}
@@ -469,18 +488,87 @@ function FocusPicker({ tags, focus, onChange }) {
   )
 }
 
-// "25 cards · all tags": the Options disclosure's closed state still says what
-// you're about to get, so you only open it to change something.
-function optionsSummary({ limit, total, focus, hasTags }) {
-  const size = limit && limit < total ? `${limit} cards` : `All ${total} card${total === 1 ? '' : 's'}`
-  if (!hasTags) return size
-  return `${size} · ${focus.length ? focus.join(', ') : 'all tags'}`
+// "lessons 1–5" / "lesson 1": how a narrowed range reads in a sentence.
+function rangeLabel(upTo) {
+  return upTo === 1 ? 'lesson 1' : `lessons 1–${upTo}`
 }
 
-function SetupScreen({ title, deck, activeDeck, focus, onFocusChange, topicId, onStart, limit, onLimitChange }) {
+// A native <select> (the phone's own picker, every lesson title in full) laid
+// invisibly over a box that can wrap a long title, which a closed select would
+// clip. The select keeps the focus, the label and the keyboard.
+function LessonRangePicker({ lessons, deck, upTo, onChange, here }) {
+  const max = lessons.length
+  // Cards in lessons 1..n, so a range with no cards in it can't be picked.
+  const upToCount = useMemo(() => {
+    const per = new Array(max + 1).fill(0)
+    for (const c of deck) per[c.lesson] += 1
+    let run = 0
+    return per.map((n) => (run += n))
+  }, [deck, max])
+  const all = upTo >= max
+  return (
+    <div>
+      <label htmlFor="lesson-range" className="text-xs font-semibold uppercase tracking-wide text-muted">
+        Lessons
+      </label>
+      <p className="mt-1 text-xs text-faint">Review everything up to the lesson you're on. Leave it on all lessons for the whole deck.</p>
+      <div className="relative mt-2 rounded-xl border border-line/10 bg-surface text-left transition hover:bg-fill/5 focus-within:border-brand focus-within:ring-2 focus-within:ring-brand/40">
+        <div aria-hidden="true" className="flex items-center gap-3 px-4 py-2.5">
+          <div className="min-w-0 flex-1">
+            <div className="font-medium text-strong">{all ? `All lessons (1–${max})` : upTo === 1 ? 'Lesson 1 only' : `Lessons 1–${upTo}`}</div>
+            <div className="text-sm text-muted">
+              {all ? `All ${deck.length} cards` : `Up to “${lessons[upTo - 1].title}” · ${upToCount[upTo]} cards`}
+            </div>
+          </div>
+          <span className="shrink-0 text-xs text-faint">▼</span>
+        </div>
+        <select
+          id="lesson-range"
+          value={Math.min(upTo, max)}
+          onChange={(e) => onChange(Number(e.target.value))}
+          className="absolute inset-0 h-full w-full cursor-pointer appearance-none rounded-xl bg-surface text-base text-body opacity-0"
+        >
+          {lessons.map((l, i) => {
+            const n = i + 1
+            const label = n === max ? `All lessons (1–${max})` : `${n === 1 ? 'Lesson 1' : `Lessons 1–${n}`} · ${l.title}`
+            return (
+              <option key={l.slug} value={n} disabled={upToCount[n] === 0}>
+                {label}
+              </option>
+            )
+          })}
+        </select>
+      </div>
+      {here && here !== upTo && (
+        <button
+          onClick={() => onChange(here)}
+          className="mt-2 rounded-full border border-line/10 bg-fill/5 px-3 py-1.5 text-sm font-medium text-body transition hover:bg-fill/10"
+        >
+          Up to lesson {here} (where you are)
+        </button>
+      )}
+    </div>
+  )
+}
+
+// "Lessons 1–5 · 25 cards · all tags": the Options disclosure's closed state
+// still says what you're about to get, so you only open it to change
+// something. A narrowed range leads, because it's remembered between visits
+// and explains a Total that's smaller than the deck.
+function optionsSummary({ limit, total, focus, hasTags, range }) {
+  const parts = []
+  if (range.narrowed) parts.push(rangeLabel(range.upTo))
+  parts.push(limit && limit < total ? `${limit} cards` : `all ${total} card${total === 1 ? '' : 's'}`)
+  if (hasTags) parts.push(focus.length ? focus.join(', ') : 'all tags')
+  const text = parts.join(' · ')
+  return text[0].toUpperCase() + text.slice(1)
+}
+
+function SetupScreen({ title, deck, activeDeck, tags, focus, onFocusChange, range, lessons, topicId, onStart, limit, onLimitChange }) {
   const stats = useMemo(() => getCardStats(activeDeck), [activeDeck])
-  const tags = useMemo(() => topTags(deck), [deck])
   const hasDue = stats.due > 0
+  // Read once per visit: it's where Home's "Pick up where you left off" points.
+  const here = useMemo(() => (range.available ? whereYouAre({ id: topicId, lessons }) : null), [range.available, topicId, lessons])
   return (
     <div className="mx-auto max-w-xl space-y-6">
       <Link to={topicId ? `/topic/${topicId}` : '/'} className="text-sm text-muted hover:text-body">
@@ -536,13 +624,16 @@ function SetupScreen({ title, deck, activeDeck, focus, onFocusChange, topicId, o
           <summary className="flex cursor-pointer list-none items-center gap-3 rounded-2xl px-4 py-3 hover:bg-fill/5 [&::-webkit-details-marker]:hidden">
             <span className="text-sm font-medium text-body">Options</span>
             <span className="ml-auto min-w-0 truncate text-sm text-muted">
-              {optionsSummary({ limit, total: stats.total, focus, hasTags: tags.length > 0 })}
+              {optionsSummary({ limit, total: stats.total, focus, hasTags: tags.length > 0, range })}
             </span>
             <span aria-hidden="true" className="shrink-0 text-xs text-faint transition group-open:rotate-180">
               ▼
             </span>
           </summary>
           <div className="space-y-6 border-t border-line/10 px-4 pb-5 pt-4 text-center">
+            {range.available && (
+              <LessonRangePicker lessons={lessons} deck={deck} upTo={range.upTo} onChange={range.choose} here={here} />
+            )}
             <FocusPicker tags={tags} focus={focus} onChange={onFocusChange} />
             <SizePicker value={limit} onChange={onLimitChange} max={stats.total} />
           </div>

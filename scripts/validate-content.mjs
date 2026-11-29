@@ -110,7 +110,7 @@ function validateReference(topicId, file, path) {
   checkFences(md, where)
 }
 
-function validateCards(topicId, path) {
+function validateCards(topicId, path, lessonCount) {
   const where = `${topicId}/flashcards.json`
   const cards = readJson(path, where)
   if (cards === null) return 0
@@ -120,11 +120,20 @@ function validateCards(topicId, path) {
   }
 
   const seen = new Map()
+  let withLesson = 0
   cards.forEach((c, i) => {
     const at = `${where}[${i}]`
     if (typeof c?.q !== 'string' || !c.q.trim()) err(at, 'missing a non-empty `q`')
     if (typeof c?.a !== 'string' || !c.a.trim()) err(at, 'missing a non-empty `a`')
     if (c?.tags && !Array.isArray(c.tags)) err(at, '`tags` must be an array')
+    // `lesson` is the lesson that teaches the card. It powers the deck's
+    // "Lessons 1–N" range, so it has to name a lesson the topic has.
+    if (c && c.lesson !== undefined) {
+      withLesson++
+      if (!Number.isInteger(c.lesson) || c.lesson < 1 || c.lesson > lessonCount) {
+        err(at, `\`lesson\` must be a whole number from 1 to ${lessonCount} (the topic's lesson count), not ${JSON.stringify(c.lesson)}`)
+      }
+    }
     if (typeof c?.q === 'string') {
       // Progress is keyed by the question text (see src/content/loadContent.js),
       // so two cards with the same question would share one progress record.
@@ -133,6 +142,11 @@ function validateCards(topicId, path) {
       else seen.set(key, i)
     }
   })
+  // The range picker only appears when every card has a lesson, so a deck
+  // that's half done quietly loses it. Not an error: the cards still work.
+  if (withLesson > 0 && withLesson < cards.length) {
+    warn(where, `${withLesson} of ${cards.length} cards have \`lesson\`; the "Lessons 1–N" range only appears once every card has one`)
+  }
   return cards.length
 }
 
@@ -229,7 +243,7 @@ function validateTopic(topicId) {
   }
 
   const cardsPath = join(dir, 'flashcards.json')
-  const cards = existsSync(cardsPath) ? validateCards(topicId, cardsPath) : 0
+  const cards = existsSync(cardsPath) ? validateCards(topicId, cardsPath, files.length) : 0
   if (!existsSync(cardsPath)) warn(topicId, 'no flashcards.json — the topic has no deck')
 
   const interviewPath = join(dir, 'interview.json')

@@ -5,9 +5,9 @@
 //
 // Each test loads the real Ilocano topic into memory, plants one change, and
 // checks that the validator catches it (or, for a declared swap, lets it
-// through). The last test runs the validator itself on a temporary copy of
-// content/, so the wiring into CI is covered too. Node's built-in test
-// runner; no dependencies.
+// through). The last two tests run the validator itself on a temporary copy
+// of content/, so the wiring into CI is covered too; the very last one checks
+// the cards' `lesson` field. Node's built-in test runner; no dependencies.
 
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
@@ -240,6 +240,38 @@ test('validate:content fails on a planted line, and leaves topics without accura
     assert.match(run.stdout, /ilocano\/lessons\/04-ti-ni-iti-the-markers\.md:\d+ \(lesson 4, Dialogue\): "Kayatko ti tsokolate\." isn't in lesson 4/)
     assert.doesNotMatch(run.stdout, /tagalog\/lessons\/[^\n]*Kayatko/)
     assert.doesNotMatch(run.stdout, /accuracy tagalog/)
+  } finally {
+    rmSync(tmp, { recursive: true, force: true })
+  }
+})
+
+test("a card's lesson must name one of the topic's lessons, and a partly-tagged deck warns", () => {
+  const tmp = mkdtempSync(join(tmpdir(), 'studyforge-content-'))
+  const run = () => spawnSync(process.execPath, [join(ROOT, 'scripts', 'validate-content.mjs'), tmp], { encoding: 'utf8' })
+  try {
+    cpSync(join(ROOT, 'content'), tmp, { recursive: true })
+    const deck = join(tmp, 'ilocano', 'flashcards.json')
+    const cards = JSON.parse(readFileSync(deck, 'utf8'))
+    assert.ok(cards.every((c) => Number.isInteger(c.lesson)), 'fixture: every Ilocano card has a lesson')
+    const lessons = readdirSync(join(tmp, 'ilocano', 'lessons')).filter((f) => f.endsWith('.md')).length
+
+    // One past the last lesson, and a lesson written as a string: both errors.
+    cards[0].lesson = lessons + 1
+    cards[1].lesson = '2'
+    writeFileSync(deck, JSON.stringify(cards, null, 2))
+    let out = run()
+    assert.equal(out.status, 1, out.stdout + out.stderr)
+    assert.match(out.stdout, new RegExp(`ilocano/flashcards\\.json\\[0\\]: \`lesson\` must be a whole number from 1 to ${lessons}`))
+    assert.match(out.stdout, /ilocano\/flashcards\.json\[1\]: `lesson` must be a whole number/)
+
+    // Valid lessons, but one card without: a warning, not an error.
+    cards[0].lesson = 1
+    cards[1].lesson = 1
+    delete cards[2].lesson
+    writeFileSync(deck, JSON.stringify(cards, null, 2))
+    out = run()
+    assert.equal(out.status, 0, out.stdout + out.stderr)
+    assert.match(out.stdout, new RegExp(`ilocano/flashcards\\.json: ${cards.length - 1} of ${cards.length} cards have \`lesson\``))
   } finally {
     rmSync(tmp, { recursive: true, force: true })
   }
