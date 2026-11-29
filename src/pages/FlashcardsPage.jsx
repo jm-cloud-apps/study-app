@@ -1,7 +1,7 @@
 import { useMemo, useState, useCallback, useEffect, useRef } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import { getTopic, ALL_FLASHCARDS } from '../content/loadContent.js'
-import { orderForSession, gradeCard, getCardStats } from '../lib/progress.js'
+import { orderForSession, trickyForSession, gradeCard, getCardStats, TRICKY_MISSES } from '../lib/progress.js'
 import { encouragement } from '../lib/encouragement.js'
 import CardText from '../components/CardText.jsx'
 import { topTags, filterByTags } from '../lib/tags.js'
@@ -23,7 +23,7 @@ export default function FlashcardsPage() {
   const title = topic ? topic.title : 'Everything'
 
   // Session config chosen on the setup screen.
-  const [session, setSession] = useState(null) // { cards, index, results, flipped, hint }
+  const [session, setSession] = useState(null) // { cards, mode, index, results, flipped, hint }
   // "Study all" across every topic is 900-odd cards — a number nobody finishes,
   // and an unfinishable session is one you don't start. A cap turns it into
   // something you can actually sit down and complete.
@@ -36,13 +36,25 @@ export default function FlashcardsPage() {
   const activeDeck = useMemo(() => filterByTags(deck, focus), [deck, focus])
   const gradeRef = useRef(() => {})
 
+  // `mode` is 'due', 'any' or 'tricky'. A tricky session deals only the cards
+  // you keep missing (see TRICKY_MISSES in progress.js), hardest first, within
+  // the Focus slice and the session cap like any other.
   const startSession = useCallback(
-    (onlyDue) => {
-      const ordered = orderForSession(activeDeck, { onlyDue, shuffle: true })
+    (mode) => {
+      const ordered =
+        mode === 'tricky'
+          ? trickyForSession(activeDeck)
+          : orderForSession(activeDeck, { onlyDue: mode === 'due', shuffle: true })
       const cards = limit ? ordered.slice(0, limit) : ordered
-      if (cards.length === 0) return
+      if (cards.length === 0) {
+        // "Study again" after a tricky session that cleared the list: back to
+        // the setup screen rather than a button that does nothing.
+        setSession(null)
+        return
+      }
       setSession({
         cards,
+        mode,
         index: 0,
         flipped: false,
         hint: false,
@@ -149,11 +161,12 @@ export default function FlashcardsPage() {
   }
 
   if (session.index >= session.cards.length) {
+    const slice = [...focus, ...(session.mode === 'tricky' ? ['tricky cards'] : [])]
     return (
       <SummaryScreen
-        title={focus.length ? `${title} (${focus.join(', ')})` : title}
+        title={slice.length ? `${title} (${slice.join(', ')})` : title}
         session={session}
-        onRestart={() => startSession(false)}
+        onRestart={() => startSession(session.mode === 'tricky' ? 'tricky' : 'any')}
         topicId={topicId}
       />
     )
@@ -492,7 +505,7 @@ function SetupScreen({ title, deck, activeDeck, focus, onFocusChange, topicId, o
             next to a disabled button. */}
         <div className="mt-6 flex flex-col gap-2 sm:flex-row sm:gap-3">
           <button
-            onClick={() => onStart(hasDue)}
+            onClick={() => onStart(hasDue ? 'due' : 'any')}
             className="flex-1 rounded-xl bg-brand px-5 py-3 text-base font-semibold text-ink shadow-lg shadow-brand/20 transition hover:bg-brand-soft"
           >
             {hasDue
@@ -501,7 +514,7 @@ function SetupScreen({ title, deck, activeDeck, focus, onFocusChange, topicId, o
           </button>
           {hasDue && (
             <button
-              onClick={() => onStart(false)}
+              onClick={() => onStart('any')}
               className="rounded-xl bg-fill/5 px-5 py-3 font-medium text-body transition hover:bg-fill/10"
             >
               Study any ({capped(stats.total, limit)})
@@ -516,6 +529,8 @@ function SetupScreen({ title, deck, activeDeck, focus, onFocusChange, topicId, o
             🎉 Nothing due right now — you're all caught up. Reviewing all is still great practice.
           </p>
         )}
+
+        {stats.tricky > 0 && <TrickyPanel count={stats.tricky} limit={limit} onStart={() => onStart('tricky')} />}
 
         <details className="group mt-6 rounded-2xl border border-line/10 bg-fill/5 text-left">
           <summary className="flex cursor-pointer list-none items-center gap-3 rounded-2xl px-4 py-3 hover:bg-fill/5 [&::-webkit-details-marker]:hidden">
@@ -534,6 +549,32 @@ function SetupScreen({ title, deck, activeDeck, focus, onFocusChange, topicId, o
         </details>
       </div>
     </div>
+  )
+}
+
+// Only shown when there's something to study: no tricky cards means no panel,
+// not an empty one with a disabled button.
+function TrickyPanel({ count, limit, onStart }) {
+  return (
+    <section
+      aria-labelledby="tricky-heading"
+      className="mt-6 flex flex-col gap-3 rounded-2xl border border-line/10 bg-fill/5 p-4 text-left sm:flex-row sm:items-center sm:gap-4"
+    >
+      <div className="min-w-0 flex-1">
+        <h2 id="tricky-heading" className="font-semibold text-strong">
+          {count} tricky card{count === 1 ? '' : 's'}
+        </h2>
+        <p className="mt-0.5 text-sm text-muted">
+          Cards you've missed {TRICKY_MISSES} or more times in all and haven't mastered yet, hardest first.
+        </p>
+      </div>
+      <button
+        onClick={onStart}
+        className="shrink-0 rounded-xl bg-accent/15 px-5 py-3 font-semibold text-accent transition hover:bg-accent/20"
+      >
+        Study tricky cards ({capped(count, limit)})
+      </button>
+    </section>
   )
 }
 
