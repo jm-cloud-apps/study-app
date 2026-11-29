@@ -68,7 +68,9 @@ const DELIMITER = /^\s*\|?\s*:?-{1,}:?\s*(\|\s*:?-{1,}:?\s*)*\|?\s*$/
 
 /**
  * Every GFM table in a lesson, with the `##` section it sits in.
- * Returns [{ section, header: [cells], rows: [[cells]] }].
+ * Returns [{ section, header: [cells], rows: [[cells]], line, rowLines }]:
+ * `line` is the header's 1-based line number and `rowLines` each row's, so
+ * the content validator can point at the line it means.
  */
 export function findTables(markdown) {
   const lines = String(markdown || '').split('\n')
@@ -90,12 +92,14 @@ export function findTables(markdown) {
     if (!line.trim().startsWith('|') || !DELIMITER.test(lines[i + 1] || '')) continue
     const header = splitRow(line)
     const rows = []
+    const rowLines = []
     let j = i + 2
     while (j < lines.length && lines[j].trim().startsWith('|')) {
       rows.push(splitRow(lines[j]))
+      rowLines.push(j + 1)
       j++
     }
-    tables.push({ section, header, rows })
+    tables.push({ section, header, rows, line: i + 1, rowLines })
     i = j - 1
   }
   return tables

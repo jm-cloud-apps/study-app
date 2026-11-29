@@ -6,19 +6,25 @@
 // or quietly degrade a lesson, which no amount of eyeballing catches reliably.
 //
 //   npm run validate:content
+//   node scripts/validate-content.mjs <content-dir>   (another copy, as the tests do)
+//
+// A topic with an accuracy.json also gets the accuracy check in
+// scripts/lib/accuracy.mjs: its dialogues, Mixed Review drills and reference
+// pages may only use lines the lessons teach (CONTENT_GUIDE section 7).
 //
 // Exit code 0 = all good (warnings may still print), 1 = at least one error.
 // Errors break the contract; warnings are quality nudges you may accept.
 
 import { readdirSync, readFileSync, statSync, existsSync } from 'node:fs'
-import { join, dirname, basename } from 'node:path'
+import { join, dirname, basename, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 // The app's own glossary parser, so the counts printed here are the ones the
 // glossary page shows.
 import { buildGlossary } from '../src/lib/glossary.js'
+import { ACCURACY_FILE, accuracySummary, checkAccuracy, readAccuracyConfig } from './lib/accuracy.mjs'
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..')
-const CONTENT = join(ROOT, 'content')
+const CONTENT = process.argv[2] ? resolve(process.argv[2]) : join(ROOT, 'content')
 
 const errors = []
 const warnings = []
@@ -213,7 +219,7 @@ function validateTopic(topicId) {
     const res = validateLesson(topicId, f, join(lessonsDir, f))
     if (!res) continue
     const md = readFileSync(join(lessonsDir, f), 'utf8')
-    lessons.push({ slug: f.replace(/\.md$/, ''), title: (md.match(/^#\s+(.+)$/m) || [])[1] || f, markdown: md })
+    lessons.push({ file: f, slug: f.replace(/\.md$/, ''), title: (md.match(/^#\s+(.+)$/m) || [])[1] || f, markdown: md })
     words += res.words
     if (Number.isInteger(res.order)) {
       if (orders.has(res.order)) {
@@ -238,7 +244,44 @@ function validateTopic(topicId) {
   const exclude = Array.isArray(meta?.glossaryExclude) ? meta.glossaryExclude.filter((w) => typeof w === 'string') : []
   const glossary = buildGlossary({ lessons, languages: [meta?.title, topicId].filter(Boolean), exclude }).entries.length
 
-  return { topicId, lessons: files.length, cards, interview, words, glossary, refs: refs.length }
+  const accuracy = checkTopicAccuracy(topicId, dir, meta, lessons, refDir, refs)
+
+  return { topicId, lessons: files.length, cards, interview, words, glossary, refs: refs.length, accuracy }
+}
+
+// Opt-in: only a topic with an accuracy.json is checked, so the tech topics
+// (and Tagalog, until it adds one) are untouched.
+function checkTopicAccuracy(topicId, dir, meta, lessons, refDir, refs) {
+  const path = join(dir, ACCURACY_FILE)
+  if (!existsSync(path)) return null
+  const where = `${topicId}/${ACCURACY_FILE}`
+  const config = readJson(path, where)
+  if (config === null) return null
+  const { swaps, problems } = readAccuracyConfig(config)
+  for (const p of problems) err(where, p)
+
+  const interviewPath = join(dir, 'interview.json')
+  let interview = null
+  if (existsSync(interviewPath)) {
+    const raw = readFileSync(interviewPath, 'utf8')
+    try {
+      const items = JSON.parse(raw)
+      if (Array.isArray(items)) interview = { items, raw }
+    } catch {
+      // validateInterview has already reported it.
+    }
+  }
+  const result = checkAccuracy({
+    topicId,
+    languages: [meta?.title, topicId].filter(Boolean),
+    lessons: lessons.map(({ file, markdown }) => ({ file, markdown })),
+    interview,
+    references: refs.map((f) => ({ file: f, markdown: readFileSync(join(refDir, f), 'utf8') })),
+    swaps,
+  })
+  for (const p of result.problems) err(p.where, p.msg)
+  for (const w of result.warnings) warn(w.where, w.msg)
+  return result
 }
 
 // ---- Run ----
@@ -273,6 +316,10 @@ const totals = rows.reduce(
 console.log(
   `\n  totals: ${totals.lessons} lessons · ${totals.cards} flashcards · ${totals.interview} interview questions\n`,
 )
+
+const checked = rows.filter((r) => r.accuracy)
+for (const r of checked) console.log(`  ${accuracySummary(r.topicId, r.accuracy)}`)
+if (checked.length) console.log('')
 
 if (warnings.length) {
   console.log(`⚠️  ${warnings.length} warning(s):`)
