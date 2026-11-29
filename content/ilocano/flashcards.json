@@ -68,6 +68,16 @@
     ]
   },
   {
+    "q": "Lesson 1 check: Why does \"I'm hungry\" need only one word in Ilocano?",
+    "a": "**Mabisinak**: *mabisin* + the ending *-ak*.\nLesson 1: pronouns are **tiny endings that stick to the first word**, and there's **no verb \"to be\"**, so nothing else is needed.",
+    "hint": "Where does the \"I\" go, and is there an \"am\"?",
+    "tags": [
+      "foundations",
+      "syntax",
+      "check-yourself"
+    ]
+  },
+  {
     "q": "How do you ask \"How are you?\" to one person, and to an elder or a group?",
     "a": "**Kumustaka?** to one person; **Kumustakayo?** to several people or politely to one older person.",
     "hint": "The pronoun ending changes.",
@@ -141,6 +151,24 @@
     "hint": "One from 'forgive', one from Spanish.",
     "tags": [
       "phrases"
+    ]
+  },
+  {
+    "q": "Lesson 2 check: You meet three people at once in the afternoon. What do you say?",
+    "a": "**Naimbag a malem! Kumustakayo?**\nLesson 2: **Naimbag a malem** is \"Good afternoon\", and **Kumustakayo?** is \"How are you?\" to several people, where **Kumustaka?** asks one person.",
+    "hint": "The afternoon greeting, then \"How are you?\" for more than one person.",
+    "tags": [
+      "phrases",
+      "check-yourself"
+    ]
+  },
+  {
+    "q": "Lesson 2 check: Introduce yourself in two sentences: your name and where you're from.",
+    "a": "**Siak ni ___. Taga-___ ak.** For example, **Siak ni Miguel. Taga-Vigan ak.** (\"I'm Miguel. I'm from Vigan.\")\nLesson 2: **siak** is the stand-alone \"I\", **ni** marks a person's name, and **Taga-** + a place means \"from\".",
+    "hint": "The stand-alone \"I\" and the name marker; then taga- + your town.",
+    "tags": [
+      "phrases",
+      "check-yourself"
     ]
   },
   {
