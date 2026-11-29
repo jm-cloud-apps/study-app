@@ -1,7 +1,8 @@
 import { useLayoutEffect, useRef, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
-import { getTopic } from '../content/loadContent.js'
+import { getGlossary, getTopic } from '../content/loadContent.js'
 import { isLessonRead, getCardStats } from '../lib/progress.js'
+import { stripInline } from '../lib/inline.js'
 import { RING } from '../components/nav.jsx'
 
 // The brand button sits on a card, so its ring needs an offset in the card's
@@ -88,6 +89,14 @@ export default function TopicPage() {
   }
   if (topic.lessons.length > 1) {
     actions.push({ to: `/review/${topic.id}`, icon: '📝', label: 'Review sheet' })
+  }
+  // Only a topic whose lessons have word tables gets a glossary, so a tech
+  // topic shows no link to an empty page.
+  if (getGlossary(topic.id).entries.length > 0) {
+    actions.push({ to: `/glossary/${topic.id}`, icon: '🔤', label: 'Glossary' })
+  }
+  for (const page of topic.reference) {
+    actions.push({ to: `/reference/${topic.id}/${page.slug}`, icon: '📑', label: stripInline(page.title) })
   }
   if (topic.interview.length > 0) {
     actions.push({

@@ -18,7 +18,8 @@ content/<topic-id>/
 │   ├── 02-….md
 │   └── …
 ├── flashcards.json     (optional)  array of cards
-└── interview.json      (optional)  array of mock-interview Q&A
+├── interview.json      (optional)  array of mock-interview Q&A
+└── reference/          (optional)  extra pages, e.g. a grammar summary (section 6)
 ```
 
 - `<topic-id>` is the folder name — lowercase, kebab-case (e.g. `linux-networking`). It becomes the URL slug.
@@ -53,6 +54,7 @@ content/<topic-id>/
 | `interviewEmoji` | optional | Icon for that segment. Defaults to 🎤. |
 | `interviewIntro` | optional | The paragraph under the header. Defaults to the mock-interview instructions. A language topic relabels the segment as `"Speaking practice"` (see **Tagalog** and **Ilocano**). |
 | `related` | optional | Array of sibling topic ids shown as **Related topics** chips on the topic page (e.g. Tagalog ↔ Ilocano). The validator errors on an unknown id or the topic itself. |
+| `glossaryExclude` | optional | Array of headwords to keep out of the topic's glossary, such as words still waiting on a native speaker's check (see section 6). The validator errors unless it's an array of non-empty strings. |
 
 Must be valid JSON (no comments, no trailing commas).
 
@@ -172,7 +174,51 @@ An array of question objects:
 
 ---
 
-## 6. Accuracy obligations (read this twice)
+## 6. Glossary and reference pages
+
+### The glossary is built from your word tables
+
+A language topic gets a **glossary** (`/glossary/<topic-id>`, linked from the topic page next to the review sheet) with no extra file to maintain. It's read out of the lessons' own word tables, so it can only hold words the lessons teach, and it changes when a lesson does. Each entry shows the headword, its meaning, and a link to the first lesson that lists it. A topic whose tables don't have this shape (every tech topic, today) gets no glossary and no link.
+
+A table counts when its headers look like this:
+
+| Column | Its header | Examples |
+|---|---|---|
+| First: the headword | the topic's language (its `title` or `id`), `Word`, a word class (`Verb`, `Adjective`, `Phrase`, `Particle`), or blank | `Ilocano`, `Tagalog`, `Word`, `Verb` |
+| A later one: the meaning | contains `Meaning` or `English`, or is `Use`, `Job` or `In <language>`, with no `Example` column before it | `Meaning`, `English`, `Rough meaning`, `Natural English`, `In Ilocano` |
+
+- Tables under a `## Dialogue` heading never count. Their rows are lines of a conversation, not vocabulary.
+- A two-up table (`| Tagalog | English | | Tagalog | English |`, with an empty spacer column) is read as two tables side by side.
+- Everything else is skipped: number charts (`# | Ilocano`), grammar grids (`| | Near me | Near you |`), tables headed `Pattern`, `Form`, `Ending` or `Stress`, `Body part | Ilocano` (the headword isn't first), and `Word | Example | Meaning` (there the meaning belongs to the example). If you want a table's words in the glossary, give it one of the shapes above.
+- Bold and italics come off the headword; the meaning keeps them. A cell with alternatives (`**Saan.** / **Haan.**`) stays one entry, filed under its first word, and the filter box finds either.
+- A headword that several lessons list appears once, linked to the first of them, with that lesson's meaning. `Agyamanak.` and `Agyamanak!` are the same headword; `búkas` and `bukás` (Tagalog "open" and "tomorrow") are not.
+- `npm run validate:content` prints each topic's glossary count, so a table that stops counting after an edit shows up as a smaller number.
+
+### Leaving words out: `glossaryExclude`
+
+Some words appear in a lesson but are still waiting on a check. Ilocano keeps them under **Needs a native speaker** in `docs/ilocano-backlog.md`. List them in `topic.json` and the glossary leaves them out:
+
+```json
+"glossaryExclude": ["inang", "amang", "annak"]
+```
+
+- Matching is by whole headword, ignoring capitals and end punctuation. A word inside a longer phrase isn't matched.
+- In a cell with alternatives, only the listed word goes: `**nanang** / **inang**` becomes *nanang*. When the meaning pairs its glosses with the words one for one (`**anak** / **annak** | child / children (offspring)`), the matching gloss goes too, so *anak* reads "child".
+- Keep it in step with the "Needs a native speaker" list, and take a word off once it's confirmed.
+
+### Reference pages (`reference/*.md`)
+
+A topic can also carry reference pages, such as a one-page grammar summary, in `content/<topic-id>/reference/`:
+
+- **Filename:** `kebab-slug.md`, or `NN-kebab-slug.md` to set the order (otherwise pages sort by title). The slug is the URL: `/reference/<topic-id>/<slug>`.
+- **Exactly one `# H1`.** It's the page title and the label of its button on the topic page, beside the review sheet and the glossary.
+- It's rendered like a lesson (the same Markdown, reading width and "On this page" contents), but it isn't one: no read mark, no previous / next, and no Check yourself or Key takeaways expected.
+- The accuracy rules are the same as for a lesson. A reference page gathers what the lessons teach; it doesn't add to it.
+- The validator checks the filename, the H1 and the code fences. Restart `npm run dev` after adding a page.
+
+---
+
+## 7. Accuracy obligations (read this twice)
 
 This is teaching material, so correctness is paramount:
 
@@ -183,7 +229,7 @@ This is teaching material, so correctness is paramount:
 
 ---
 
-## 7. Pre-publish checklist
+## 8. Pre-publish checklist
 
 Start by running the validator — it mechanically checks the structural items below, so you only have to judge the ones about quality:
 
@@ -200,4 +246,5 @@ npm run validate:content
 - [ ] `interview.json` (if present) is valid JSON; answers are structured, accurate, and grouped by `category`.
 - [ ] Tone matches the kind tutor voice; nothing is shaming or snarky.
 - [ ] All facts verified; no fabricated sources or commands.
+- [ ] For a language topic: new word tables use a glossary shape (section 6), and the validator's glossary count moved the way you expected.
 - [ ] Ran `npm run dev` and confirmed the topic, every lesson, and the cards render.

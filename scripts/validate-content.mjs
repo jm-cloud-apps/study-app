@@ -13,6 +13,9 @@
 import { readdirSync, readFileSync, statSync, existsSync } from 'node:fs'
 import { join, dirname, basename } from 'node:path'
 import { fileURLToPath } from 'node:url'
+// The app's own glossary parser, so the counts printed here are the ones the
+// glossary page shows.
+import { buildGlossary } from '../src/lib/glossary.js'
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..')
 const CONTENT = join(ROOT, 'content')
@@ -86,6 +89,21 @@ function validateLesson(topicId, file, path) {
   return { words, order: parseInt(file, 10) }
 }
 
+// content/<topic>/reference/*.md: pages linked from the topic page (a grammar
+// summary, say). Same rules as a lesson, except the NN- order prefix is
+// optional and no lesson sections are expected.
+function validateReference(topicId, file, path) {
+  const where = `${topicId}/reference/${file}`
+  const md = readFileSync(path, 'utf8')
+  if (!/^(\d{2,}-)?[a-z0-9]+(-[a-z0-9]+)*\.md$/.test(file)) {
+    err(where, 'filename must be kebab-slug.md (optionally NN-kebab-slug.md to set the order)')
+  }
+  const h1 = countH1(md)
+  if (h1 === 0) err(where, 'no `# H1` title — the first H1 becomes the page title and its link on the topic page')
+  else if (h1 > 1) err(where, `${h1} H1 headings — there must be exactly one`)
+  checkFences(md, where)
+}
+
 function validateCards(topicId, path) {
   const where = `${topicId}/flashcards.json`
   const cards = readJson(path, where)
@@ -147,6 +165,23 @@ function validateTopic(topicId) {
     if (meta.accent && !/^#[0-9a-fA-F]{3,8}$/.test(meta.accent)) {
       err(`${topicId}/topic.json`, `accent "${meta.accent}" is not a hex color`)
     }
+    if (meta.glossaryExclude !== undefined) {
+      const where = `${topicId}/topic.json`
+      if (!Array.isArray(meta.glossaryExclude)) {
+        err(where, '`glossaryExclude` must be an array of words to leave out of the glossary')
+      } else {
+        const seenEx = new Set()
+        meta.glossaryExclude.forEach((w, i) => {
+          if (typeof w !== 'string' || !w.trim()) {
+            err(where, `\`glossaryExclude[${i}]\` must be a non-empty string`)
+            return
+          }
+          const key = w.trim().toLowerCase()
+          if (seenEx.has(key)) warn(where, `\`glossaryExclude\` lists "${w}" twice`)
+          seenEx.add(key)
+        })
+      }
+    }
     if (meta.related !== undefined) {
       if (!Array.isArray(meta.related)) {
         err(`${topicId}/topic.json`, '`related` must be an array of topic ids')
@@ -173,9 +208,12 @@ function validateTopic(topicId) {
 
   const orders = new Map()
   let words = 0
+  const lessons = []
   for (const f of files) {
     const res = validateLesson(topicId, f, join(lessonsDir, f))
     if (!res) continue
+    const md = readFileSync(join(lessonsDir, f), 'utf8')
+    lessons.push({ slug: f.replace(/\.md$/, ''), title: (md.match(/^#\s+(.+)$/m) || [])[1] || f, markdown: md })
     words += res.words
     if (Number.isInteger(res.order)) {
       if (orders.has(res.order)) {
@@ -191,7 +229,16 @@ function validateTopic(topicId) {
   const interviewPath = join(dir, 'interview.json')
   const interview = existsSync(interviewPath) ? validateInterview(topicId, interviewPath) : 0
 
-  return { topicId, lessons: files.length, cards, interview, words }
+  const refDir = join(dir, 'reference')
+  const refs = isDir(refDir) ? readdirSync(refDir).filter((f) => f.endsWith('.md')).sort() : []
+  for (const f of refs) validateReference(topicId, f, join(refDir, f))
+
+  // Lessons sort by their NN prefix in the app; with two-digit prefixes that
+  // is the same as sorting the filenames, which `files` already is.
+  const exclude = Array.isArray(meta?.glossaryExclude) ? meta.glossaryExclude.filter((w) => typeof w === 'string') : []
+  const glossary = buildGlossary({ lessons, languages: [meta?.title, topicId].filter(Boolean), exclude }).entries.length
+
+  return { topicId, lessons: files.length, cards, interview, words, glossary, refs: refs.length }
 }
 
 // ---- Run ----
@@ -207,11 +254,15 @@ const topicIds = readdirSync(CONTENT)
 const rows = topicIds.map(validateTopic).filter(Boolean)
 
 console.log(`\nStudyForge content check — ${rows.length} topics\n`)
-console.log(`  ${'topic'.padEnd(16)} ${'lessons'.padStart(7)} ${'cards'.padStart(6)} ${'interview'.padStart(9)} ${'words'.padStart(7)}`)
+console.log(
+  `  ${'topic'.padEnd(16)} ${'lessons'.padStart(7)} ${'cards'.padStart(6)} ${'interview'.padStart(9)} ${'words'.padStart(7)}` +
+    ` ${'glossary'.padStart(8)} ${'refs'.padStart(4)}`,
+)
 for (const r of rows) {
   console.log(
     `  ${r.topicId.padEnd(16)} ${String(r.lessons).padStart(7)} ${String(r.cards).padStart(6)} ` +
-      `${String(r.interview || '-').padStart(9)} ${String(r.words).padStart(7)}`,
+      `${String(r.interview || '-').padStart(9)} ${String(r.words).padStart(7)} ` +
+      `${String(r.glossary || '-').padStart(8)} ${String(r.refs || '-').padStart(4)}`,
   )
 }
 

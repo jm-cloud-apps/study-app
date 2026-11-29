@@ -6,6 +6,8 @@ import LessonPage from './pages/LessonPage.jsx'
 import FlashcardsPage from './pages/FlashcardsPage.jsx'
 import InterviewPage from './pages/InterviewPage.jsx'
 import ReviewPage from './pages/ReviewPage.jsx'
+import GlossaryPage from './pages/GlossaryPage.jsx'
+import ReferencePage from './pages/ReferencePage.jsx'
 import SearchPalette from './components/SearchPalette.jsx'
 import ThemeToggle from './components/ThemeToggle.jsx'
 import BottomNav from './components/BottomNav.jsx'
@@ -125,6 +127,8 @@ export default function App() {
           <Route path="/topic/:topicId" element={<TopicPage />} />
           <Route path="/topic/:topicId/lesson/:slug" element={<LessonPage />} />
           <Route path="/review/:topicId" element={<ReviewPage />} />
+          <Route path="/glossary/:topicId" element={<GlossaryPage onOpenSearch={openSearch} />} />
+          <Route path="/reference/:topicId/:slug" element={<ReferencePage />} />
           <Route path="/flashcards" element={<FlashcardsPage />} />
           <Route path="/flashcards/:topicId" element={<FlashcardsPage />} />
           <Route path="/interview" element={<InterviewPage />} />

@@ -1,25 +1,22 @@
-import { memo, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
+import { memo, useEffect, useMemo, useRef, useState } from 'react'
 import { Link, useLocation, useNavigate, useParams } from 'react-router-dom'
 import { getLesson } from '../content/loadContent.js'
 import { isLessonRead, markLessonRead, markLessonUnread } from '../lib/progress.js'
 import { rememberLesson } from '../lib/recent.js'
-import { slugify } from '../lib/scroll.js'
 import { stripInline } from '../lib/inline.js'
 import Prose from '../components/Prose.jsx'
 import CardText from '../components/CardText.jsx'
 import ReadingProgress from '../components/ReadingProgress.jsx'
-import { ContentsDisclosure, ContentsSidebar } from '../components/LessonContents.jsx'
+import {
+  ContentsDisclosure,
+  ContentsSidebar,
+  splitTitle,
+  useSectionHeadings,
+} from '../components/LessonContents.jsx'
 
 // Memoised so the page's own state (contents list, the "marked as read" note)
 // never re-parses the lesson Markdown.
 const LessonBody = memo(Prose)
-
-// The title line is rendered on its own so the phone "Contents" disclosure can
-// sit between the title and the first section, where you'd look for it.
-function splitTitle(markdown) {
-  const m = markdown.match(/^\s*(#\s+[^\n]+)\n?([\s\S]*)$/)
-  return m ? { title: m[1], body: m[2] } : { title: '', body: markdown }
-}
 
 export default function LessonPage() {
   const { topicId, slug } = useParams()
@@ -28,7 +25,6 @@ export default function LessonPage() {
   const location = useLocation()
   const articleRef = useRef(null)
   const bodyRef = useRef(null)
-  const [headings, setHeadings] = useState([])
 
   // Scroll to top whenever we move between lessons, and remember this one
   // for the home page's "pick up where you left off". Keyed on whether the
@@ -62,26 +58,8 @@ export default function LessonPage() {
   const markdown = data?.lesson.markdown || ''
   const parts = useMemo(() => splitTitle(markdown), [markdown])
 
-  // Build "On this page" from the rendered `##` headings, giving each an id to
-  // jump to. Read back from the DOM rather than re-parsed from the Markdown, so
-  // the list always matches what's on screen, inline code and all.
-  useLayoutEffect(() => {
-    const root = bodyRef.current
-    if (!root) {
-      setHeadings([])
-      return
-    }
-    const seen = new Map()
-    const found = [...root.querySelectorAll('h2')].map((el) => {
-      const text = el.textContent.trim()
-      const base = slugify(text)
-      const n = (seen.get(base) || 0) + 1
-      seen.set(base, n)
-      el.id = n === 1 ? base : `${base}-${n}`
-      return { id: el.id, text }
-    })
-    setHeadings(found)
-  }, [parts])
+  // "On this page", from the rendered `##` headings.
+  const headings = useSectionHeadings(bodyRef, parts)
 
   // "Mark as read & next lesson" lands here with a note about the lesson just
   // finished, so the undo that used to sit under it is still one tap away.
