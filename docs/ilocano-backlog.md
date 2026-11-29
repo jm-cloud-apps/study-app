@@ -23,6 +23,7 @@ into the content.
 - [x] 10. **Tagalog false-friend card for *kita*.** Lesson 13's false-friends table lists *kita*, but no card covers it. Added the card, and corrected lesson 13's row: Wiktionary gives Ilocano *kita* = kind/type, look/appearance, wages (not "to see", which is *kitaen*, attested in Wikipedia as *kitaemonto*). The "income" sense is shared, so it isn't a false friend. — PR #21
 
 ## Needs a native speaker
+Taking these to a relative? [Questions for a native Ilocano speaker](ilocano-native-speaker-questions.md) has one plain question per entry and what changes for each answer.
 
 Words a source gave but that look doubtful, or that no source confirmed. Kept out of the content until checked.
 
@@ -30,7 +31,7 @@ Words a source gave but that look doubtful, or that no source confirmed. Kept ou
 - **ngiwat** ("mouth"): Wiktionary marks its own translation as unchecked (`t-check`). Not used.
 - **saka** ("foot / leg"): widely used, but Wiktionary has no Ilocano entry for it. Not used.
 - **ita a lawas / maudi a lawas** ("this week" / "last week"): Wikivoyage glosses them the other way round (*maudi a lawas* = "this week"), which contradicts lesson 12's *maudi* = last. By the lesson's own words, *ita a lawas* = this week and *maudi a lawas* = last week, but neither is used until someone checks.
-- **inang, amang, apong baket, apong lakay, annak**: in lesson 13's family table, but Wiktionary has no Ilocano entry for any of them (it gives *ama* for "father"). Left in the lesson, kept off the cards until checked.
+- **inang, amang, apong baket, apong lakay, annak**: in lesson 13's family table, but Wiktionary has no Ilocano entry for any of them (it gives *ama* for "father"). Left in the lesson, and no new card uses them until checked. *annak* predates this list: it's also in lessons 1, 3, 4 and 11 and on three cards (see the question sheet).
 - **sa** ("then", as in *Kumannigidka, sa dumiretsoka*): used in lesson 14's Check yourself and the directions drill, but neither Wiktionary, Wikipedia's grammar page nor the phrasebook confirms it. No card built on it.
 
 ## Done
