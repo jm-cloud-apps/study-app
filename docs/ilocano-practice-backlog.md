@@ -2,10 +2,23 @@
 
 The first backlog (`docs/ilocano-backlog.md`) filled gaps in the content; the second
 (`docs/ilocano-retention-backlog.md`) made it easier to remember. This third one is
-about **practice that checks itself**: guard the accuracy rule in CI, put every
-dialogue line and Check-yourself question into the spaced-review deck, mix review
-across lessons, and surface the cards you keep missing. One item per PR, top-down.
-Tick an item when its PR is merged.
+about **practice that checks itself**, plus two reference pages: guard the accuracy
+rule in CI, add a glossary and a one-page grammar summary, put every dialogue line and
+Check-yourself question into the spaced-review deck, mix review across lessons, and
+surface the cards you keep missing. One item per PR. Tick an item when its PR is
+merged.
+
+**Run order (two lanes, one item from each per round).** The lanes never edit the
+same file in the same round.
+
+| Round | Lane A: content (`content/ilocano/`) | Lane B: app and docs (`src/`, `scripts/`, `docs/`) |
+|---|---|---|
+| 1 | 2. Cards for dialogue lines | 10. Glossary and reference pages |
+| 2 | 11. Grammar at a glance (needs 10) | 1. Guard the accuracy rule in CI |
+| 3 | 3. Check-yourself cards, L1–6 | 9. Questions for a native speaker |
+| 4 | 4. Check-yourself cards, L7–11 | 8. Tricky cards |
+| 5 | 5. Mixed Review, L1–14 | 7. "Up to lesson N" review (tags every card, after lane A's cards are in) |
+| 6 | 6. A lesson 1 speaking drill | — |
 
 **Accuracy rule:** no new Ilocano word or phrase unless it comes from Wikivoyage's
 *Ilocano phrasebook*, Wikipedia's Ilocano pages or Wiktionary, or appears verbatim in
@@ -19,7 +32,7 @@ fix a mistake.
 
 ## Backlog
 
-- [ ] 1. **Guard the accuracy rule in CI.** The verbatim checks for dialogues and Mixed Review drills only ran from scratch scripts. Add them to `npm run validate:content` (which gates the Pages deploy): every sentence in a lesson's `## Dialogue` table must appear in that lesson or an earlier one, every Mixed Review phrase must appear in the lesson its table cites, and the two declared swaps (*Itedmo ken ni Lola*, *Manang, sadino ti terminal?*) live in a small allowlist file with their sources. Include a test that a planted unsourced line fails.
+- [ ] 1. **Guard the accuracy rule in CI.** The verbatim checks for dialogues and Mixed Review drills only ran from scratch scripts. Add them to `npm run validate:content` (which gates the Pages deploy): every sentence in a lesson's `## Dialogue` table must appear in that lesson or an earlier one, every Mixed Review phrase must appear in the lesson its table cites, and the two declared swaps (*Itedmo ken ni Lola*, *Manang, sadino ti terminal?*) live in a small allowlist file with their sources. The same check covers the grammar page (item 11): every Ilocano word on it appears in the lessons. Include a test that a planted unsourced line fails.
 - [ ] 2. **Cards for dialogue lines.** 18 of the 82 dialogue sentences have no flashcard. Add English→Ilocano cards for the ones worth recalling on their own: *Adda kape?*, *Addadiay.*, *Aginanata bassit.*, *Maawatam?*, *Ala, mangantayon!*, *Umay kano ni Lola.*, *Nasayaat ngarud!*, *Naimbag a malem, apo!*, *Adayo? / Asideg laeng.*, *Agyamanak unay, apo.* Skip fillers (*Sige.*) and the two swapped lines.
 - [ ] 3. **Check-yourself cards, lessons 1–6.** Every lesson has three Check-yourself questions, but only lessons 12–14 have been checked against the deck (PR #20). Add a card for each question in lessons 1–6 that no card already answers.
 - [ ] 4. **Check-yourself cards, lessons 7–11.** Same, for lessons 7–11.
@@ -28,5 +41,7 @@ fix a mistake.
 - [ ] 7. **"Up to lesson N" review.** Cards carry topic tags but no lesson, so there's no way to review everything up to the lesson you're on. Add an optional `lesson` number to each Ilocano card (validator: 1–14), and a "Lessons 1–N" selector on that deck's setup page. Cards keep their `q`, so progress is untouched; check that in a headless browser.
 - [ ] 8. **Tricky cards.** Progress already records `seen` and `correct` per card. On the flashcard setup page, show how many cards you've missed four or more times (leeches) and offer "Study tricky cards". This works for every topic; check headlessly that progress survives.
 - [ ] 9. **Questions for a native speaker.** Turn the six "Needs a native speaker" entries into `docs/ilocano-native-speaker-questions.md`: one plain question each that a relative could answer in a minute, plus what would change in the content for each answer. No new Ilocano; this is what you take to a phone call.
+- [ ] 10. **Glossary and reference pages.** There's no word list: to find what *kitaen* means you have to remember which lesson taught it. Build a glossary at build time from the lessons' own tables (16 of them are `Ilocano | Meaning`; the `Word | …` tables count too), so it can never hold a word the lessons don't teach and it stays in sync. Make it A–Z with a filter box, and have each entry link to its lesson. Leave out words on the Needs a native speaker list. Link it from the topic page next to the review sheet, and make it work for any topic whose tables have that shape (try Tagalog). Also render `content/<topic>/reference/*.md` as reference pages linked from the same place, so item 11 has somewhere to live. Check headlessly at 375 px and on desktop.
+- [ ] 11. **Grammar at a glance.** `content/ilocano/reference/grammar.md` is one page that gathers the grammar the lessons teach. Each part is a short table quoted from its lesson, with the lesson named: the pronoun sets (L3), markers (L4), demonstratives and *adda* (L5), the linker (L6), *ag-*/*-um-* and aspect (L7), focus (L8), negation and pseudo-verbs (L9), particles (L10), question words (L11), and time words (L12). It adds no new Ilocano and no new rules, and a script checks that every Ilocano word on it appears in the lessons.
 
 ## Done
