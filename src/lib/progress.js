@@ -20,6 +20,18 @@ const API = '/api/state'
 const BOX_INTERVALS_DAYS = { 1: 0, 2: 1, 3: 3, 4: 7, 5: 16, 6: 30, 7: 60 }
 export const MAX_BOX = 7
 
+// Box 4 and up (a week or more between reviews) counts as "mastered": it's the
+// setup screen's Mastered stat, and the line a tricky card has to cross.
+export const MASTERED_BOX = 4
+
+// A tricky card (a "leech", in spaced-repetition terms) is one you've missed
+// at least this many times in all and haven't mastered yet. Misses are
+// `seen - correct`, and that never goes down: a right answer adds one to both.
+// Without the mastered test a card would stay tricky for good after one bad
+// week. With it, a card leaves the list once it climbs to box 4, and comes
+// back if you slip again (a miss sends it to box 1).
+export const TRICKY_MISSES = 4
+
 const EMPTY = () => ({ lessonsRead: {}, cards: {}, streak: { count: 0, last: null } })
 
 // ---- Card-id migration ----
@@ -198,6 +210,14 @@ export function isCardDue(cardId) {
   return daysBetween(c.due, todayStr()) >= 0
 }
 
+function missCount(c) {
+  return c.seen - c.correct
+}
+
+function isTricky(c) {
+  return missCount(c) >= TRICKY_MISSES && c.box < MASTERED_BOX
+}
+
 // Grade a card: 'again' (missed) resets to box 1; 'good'/'easy' promote it.
 export function gradeCard(cardId, grade) {
   const state = load()
@@ -229,13 +249,22 @@ export function getCardStats(cards) {
   let reviews = 0
   let fresh = 0
   let mastered = 0 // box 4+ counts as "sticking"
+  let tricky = 0
   for (const card of cards) {
     const c = cardState(state, card.id)
     if (c.seen === 0) fresh += 1
     else if (daysBetween(c.due, todayStr()) >= 0) reviews += 1
-    if (c.box >= 4) mastered += 1
+    if (c.box >= MASTERED_BOX) mastered += 1
+    if (isTricky(c)) tricky += 1
   }
-  return { due: reviews + fresh, reviews, fresh, mastered, total: cards.length }
+  return { due: reviews + fresh, reviews, fresh, mastered, tricky, total: cards.length }
+}
+
+function shuffleInPlace(list) {
+  for (let i = list.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1))
+    ;[list[i], list[j]] = [list[j], list[i]]
+  }
 }
 
 // Order a deck for a session: due-and-lowest-box first, then a stable shuffle of
@@ -246,12 +275,7 @@ export function orderForSession(cards, { onlyDue = false, shuffle = true } = {})
   if (onlyDue) {
     pool = pool.filter((p) => daysBetween(p.meta.due, todayStr()) >= 0)
   }
-  if (shuffle) {
-    for (let i = pool.length - 1; i > 0; i--) {
-      const j = Math.floor(Math.random() * (i + 1))
-      ;[pool[i], pool[j]] = [pool[j], pool[i]]
-    }
-  }
+  if (shuffle) shuffleInPlace(pool)
   // Lower boxes (less learned) bubble to the front, but shuffle breaks ties.
   // In a due session, cards you've already seen come before new ones: with a
   // session cap, a box-3 review used to sort behind every unseen box-1 card and
@@ -263,6 +287,21 @@ export function orderForSession(cards, { onlyDue = false, shuffle = true } = {})
     }
     return a.meta.box - b.meta.box
   })
+  return pool.map((p) => p.card)
+}
+
+// Just the deck's tricky cards, hardest (most misses) first. Ties go to the
+// lower box, then shuffle. Due dates don't matter here, as with "Study any":
+// you asked to work on exactly these cards. They're graded like any other.
+export function trickyForSession(cards) {
+  const state = load()
+  const pool = []
+  for (const card of cards) {
+    const meta = cardState(state, card.id)
+    if (isTricky(meta)) pool.push({ card, meta, misses: missCount(meta) })
+  }
+  shuffleInPlace(pool)
+  pool.sort((a, b) => b.misses - a.misses || a.meta.box - b.meta.box)
   return pool.map((p) => p.card)
 }
 
