@@ -33,5 +33,6 @@ Words a source gave but that look doubtful, or that no source confirmed. Kept ou
 - **ita a lawas / maudi a lawas** ("this week" / "last week"): Wikivoyage glosses them the other way round (*maudi a lawas* = "this week"), which contradicts lesson 12's *maudi* = last. By the lesson's own words, *ita a lawas* = this week and *maudi a lawas* = last week, but neither is used until someone checks.
 - **inang, amang, apong baket, apong lakay, annak**: in lesson 13's family table, but Wiktionary has no Ilocano entry for any of them (it gives *ama* for "father"). Left in the lesson, and no new card uses them until checked. *annak* predates this list: it's also in lessons 1, 3, 4 and 11 and on three cards (see the question sheet).
 - **sa** ("then", as in *Kumannigidka, sa dumiretsoka*): used in lesson 14's Check yourself and the directions drill, but neither Wiktionary, Wikipedia's grammar page nor the phrasebook confirms it. No card built on it.
+- **Lesson 6, Check yourself Q2** ("the food is so delicious!"): answering it means composing a sentence the lessons never show (they use *Nagimasen!* on its own), so no card answers it yet. Ask how they'd say it. (Added after the question sheet was written.)
 
 ## Done
