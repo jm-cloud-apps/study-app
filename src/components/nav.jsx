@@ -7,15 +7,16 @@
 // "Interview" in the nav reasonably assumes it isn't for them. Routes stay
 // /interview so old links and bookmarks keep working.
 //
-// Home stays lit on a topic, lesson or review sheet: you got there from Home,
-// and a tab bar where nothing is active reads as "you're lost".
+// Home stays lit on a topic, lesson, review sheet, glossary or reference page:
+// you got there from Home, and a tab bar where nothing is active reads as
+// "you're lost".
 
 export const NAV = [
   {
     to: '/',
     label: 'Home',
     icon: 'home',
-    match: (p) => p === '/' || p.startsWith('/topic/') || p.startsWith('/review/'),
+    match: (p) => p === '/' || /^\/(topic|review|glossary|reference)\//.test(p),
   },
   { to: '/flashcards', label: 'Flashcards', icon: 'cards', match: (p) => p.startsWith('/flashcards') },
   { to: '/interview', label: 'Practice', icon: 'practice', match: (p) => p.startsWith('/interview') },

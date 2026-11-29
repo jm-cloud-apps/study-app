@@ -1,5 +1,5 @@
-import { useEffect, useRef, useState } from 'react'
-import { scrollToElement, stickyTopOffset } from '../lib/scroll.js'
+import { useEffect, useLayoutEffect, useRef, useState } from 'react'
+import { scrollToElement, slugify, stickyTopOffset } from '../lib/scroll.js'
 
 // "On this page" for a lesson: its `##` headings as a list of jumps.
 //
@@ -7,6 +7,39 @@ import { scrollToElement, stickyTopOffset } from '../lib/scroll.js'
 // you're reading highlighted, and a collapsed "Contents" disclosure on smaller
 // screens, where a sidebar has nowhere to go. Jumps scroll with JS (see
 // lib/scroll.js) because the router owns the URL hash.
+
+// The title line is rendered on its own so the phone "Contents" disclosure can
+// sit between the title and the first section, where you'd look for it.
+export function splitTitle(markdown) {
+  const m = markdown.match(/^\s*(#\s+[^\n]+)\n?([\s\S]*)$/)
+  return m ? { title: m[1], body: m[2] } : { title: '', body: markdown }
+}
+
+// Build "On this page" from the rendered `##` headings, giving each an id to
+// jump to. Read back from the DOM rather than re-parsed from the Markdown, so
+// the list always matches what's on screen, inline code and all. `content`
+// is whatever the body was rendered from: a new value means a new page.
+export function useSectionHeadings(bodyRef, content) {
+  const [headings, setHeadings] = useState([])
+  useLayoutEffect(() => {
+    const root = bodyRef.current
+    if (!root) {
+      setHeadings([])
+      return
+    }
+    const seen = new Map()
+    const found = [...root.querySelectorAll('h2')].map((el) => {
+      const text = el.textContent.trim()
+      const base = slugify(text)
+      const n = (seen.get(base) || 0) + 1
+      seen.set(base, n)
+      el.id = n === 1 ? base : `${base}-${n}`
+      return { id: el.id, text }
+    })
+    setHeadings(found)
+  }, [bodyRef, content])
+  return headings
+}
 
 function useActiveHeading(headings) {
   const [active, setActive] = useState(headings[0]?.id || null)

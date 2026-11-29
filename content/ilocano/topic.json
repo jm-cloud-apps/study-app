@@ -11,5 +11,18 @@
   "interviewTitle": "Speaking practice",
   "interviewNoun": "speaking drills",
   "interviewEmoji": "🗣️",
-  "interviewIntro": "Situations to answer out loud, with model answers. Read the prompt, say your answer aloud (really aloud: speaking is a different skill from reading), then reveal the model answer and compare."
+  "interviewIntro": "Situations to answer out loud, with model answers. Read the prompt, say your answer aloud (really aloud: speaking is a different skill from reading), then reveal the model answer and compare.",
+  "glossaryExclude": [
+    "betis",
+    "ngiwat",
+    "saka",
+    "ita a lawas",
+    "maudi a lawas",
+    "inang",
+    "amang",
+    "apong baket",
+    "apong lakay",
+    "annak",
+    "sa"
+  ]
 }
