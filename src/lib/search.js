@@ -11,18 +11,32 @@
 // index costs one pass at startup and no network at all.
 
 import { TOPICS } from '../content/loadContent.js'
+import { stripInline } from './inline.js'
 
 // Strip the Markdown that would otherwise pollute a snippet: fences, inline
-// code ticks, link syntax, heading marks, emphasis.
+// code ticks, link syntax, heading and quote marks, table rules, emphasis.
+// Underscores are only dropped at the edges of a word, so `max_connections`
+// stays searchable as written.
 function toPlainText(md) {
   return md
     .replace(/```[\s\S]*?```/g, ' ')
     .replace(/`([^`]*)`/g, '$1')
     .replace(/!?\[([^\]]*)\]\([^)]*\)/g, '$1')
     .replace(/^#{1,6}\s+/gm, '')
-    .replace(/[*_>|]/g, ' ')
+    .replace(/^\s*>\s?/gm, '')
+    .replace(/^\s*[-+]\s+/gm, '')
+    .replace(/^[\s|:-]*-{3,}[\s|:-]*$/gm, ' ')
+    .replace(/\*+|(?<![\p{L}\p{N}])_+|_+(?![\p{L}\p{N}])/gu, '')
+    .replace(/\|/g, ' ')
     .replace(/\s+/g, ' ')
     .trim()
+}
+
+// Card and question text uses the small inline dialect CardText renders
+// (`code`, **bold**, *italic*). A result row is plain text with highlights, so
+// the marks come off rather than showing as literal asterisks.
+function plain(text) {
+  return stripInline(text || '').replace(/\s+/g, ' ').trim()
 }
 
 function buildIndex() {
@@ -44,9 +58,11 @@ function buildIndex() {
         kind: 'lesson',
         id: `lesson:${topic.id}:${lesson.slug}`,
         topic,
-        title: lesson.title,
+        title: plain(lesson.title),
         subtitle: `${topic.title} · ${lesson.minutes} min`,
-        body: toPlainText(lesson.markdown),
+        // The title is already the row's heading; leave it out of the body
+        // so the snippet starts with the lesson rather than repeating it.
+        body: toPlainText(lesson.markdown.replace(/^\s*#\s+.*$/m, '')),
         to: `/topic/${topic.id}/lesson/${lesson.slug}`,
       })
     }
@@ -56,9 +72,9 @@ function buildIndex() {
         kind: 'card',
         id: `card:${card.id}`,
         topic,
-        title: card.q,
+        title: plain(card.q),
         subtitle: `Flashcard · ${topic.title}`,
-        body: card.a,
+        body: plain(card.a),
         to: `/flashcards/${topic.id}`,
       })
     }
@@ -68,7 +84,7 @@ function buildIndex() {
         kind: 'interview',
         id: `interview:${question.id}`,
         topic,
-        title: question.q,
+        title: plain(question.q),
         subtitle: `${topic.interviewTitle} · ${topic.title}`,
         body: toPlainText(question.a || ''),
         to: `/interview/${topic.id}`,

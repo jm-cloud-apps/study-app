@@ -191,6 +191,52 @@ body {
   @apply my-8 border-line/10;
 }
 
+/* A table wider than its column scrolls inside its own box (see Prose.jsx)
+   instead of pushing the page sideways on a phone. */
+.lesson-prose .table-scroll {
+  @apply my-5 max-w-full overflow-x-auto;
+}
+.lesson-prose .table-scroll > table {
+  @apply my-0;
+}
+/* A long URL or flag in running text breaks rather than widening the page. */
+.lesson-prose {
+  overflow-wrap: break-word;
+}
+.lesson-prose :not(pre) > code {
+  overflow-wrap: anywhere;
+}
+/* Headings get focus after an "On this page" jump (so Tab carries on from
+   there); a mouse user shouldn't see a ring for it. */
+.lesson-prose [tabindex='-1']:focus:not(:focus-visible) {
+  outline: none;
+}
+/* Leave room for the sticky header when a heading is scrolled to. */
+.lesson-prose h2,
+.lesson-prose h3 {
+  scroll-margin-top: 6rem;
+}
+
+/* ---- Reading measure ----
+   Prose set the full width of a desktop window ran to ~140 characters a line,
+   and the eye loses its place on the way back. Text blocks stop at roughly 70
+   characters; code and tables, which are read in columns rather than lines,
+   may use the full width of the column.
+   In rem rather than ch on purpose: `ch` is the width of a zero, which in
+   Inter is wider than an average letter, so "70ch" measured ~88 characters. */
+.reading-measure > * {
+  max-width: 38rem;
+}
+/* Code and tables start at the text's width, so the column edge lines up,
+   and grow to the full column only when their content needs it; past that
+   they scroll inside their own box. */
+.reading-measure > pre,
+.reading-measure > .table-scroll {
+  width: fit-content;
+  min-width: min(38rem, 100%);
+  max-width: 100%;
+}
+
 /* ---- Syntax highlighting ----
    These are the same token groups highlight.js ships in github-dark.css /
    github.css, but driven by the theme variables above so a code block follows
@@ -268,9 +314,15 @@ body {
 .card-3d {
   perspective: 1400px;
 }
+/* Both faces sit in one grid cell, so the card is as tall as its longer side
+   rather than a fixed height that a long answer had to scroll inside. */
 .card-inner {
+  display: grid;
   transform-style: preserve-3d;
   transition: transform 0.5s cubic-bezier(0.4, 0.2, 0.2, 1);
+}
+.card-inner > .card-face {
+  grid-area: 1 / 1;
 }
 .card-inner.is-flipped {
   transform: rotateY(180deg);
@@ -281,6 +333,36 @@ body {
 }
 .card-back {
   transform: rotateY(180deg);
+}
+
+/* Phones: a gentle cross-fade instead of the 3D turn. Sizing the card to its
+   longer face would make a one-line question as tall as a long answer and
+   push the buttons off the screen, so here only the visible face is laid out
+   and the card is exactly as tall as what it's showing. */
+@media (max-width: 639.98px) {
+  .card-inner,
+  .card-inner.is-flipped,
+  .card-back {
+    transform: none;
+  }
+  .card-inner {
+    transition: none;
+  }
+  .card-inner:not(.is-flipped) > .card-back,
+  .card-inner.is-flipped > .card-front {
+    display: none;
+  }
+  .card-face {
+    animation: card-fade 0.25s ease-out;
+  }
+}
+@keyframes card-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
 }
 
 /* Thin scrollbars */
