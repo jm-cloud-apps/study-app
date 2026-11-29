@@ -718,6 +718,16 @@
     ]
   },
   {
+    "q": "Lesson 7 check: \"I came\" uses **umay**. What's the completed form, and why does it look so different?",
+    "a": "**Immay** (\"came\").\nLesson 7: **umay** (to come) is the root *ay* with the infix **-um-**, and in the completed form **-um-** becomes **-imm-**, so *umay* → **immay**, just as *gumatang* → **gimmatang**.",
+    "hint": "Which part of umay is the infix -um-, and what does that infix become in the completed form?",
+    "tags": [
+      "verbs",
+      "aspect",
+      "check-yourself"
+    ]
+  },
+  {
     "q": "What do the focus affixes **-en**, **i-** and **-an** focus on?",
     "a": "**-en**: the thing affected (basaen, read it); **i-**: the thing given/put/said (ited, give it); **-an**: the person or place targeted (suratan, write to someone).",
     "hint": "Three kinds of 'thing'.",
