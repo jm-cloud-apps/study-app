@@ -114,6 +114,15 @@
   },
   {
     "category": "Sounding Natural",
+    "q": "Read these lesson 1 words aloud, holding each doubled consonant: **uppat** (four), **innem** (six), **tallo** (three), **dakkel** (big), **bassit** (small), **adda** (there is / has), **anak** (a child). Then read **nalam-ek** (cold) and **saan** (no), stopping at each glottal stop. One of the first seven has nothing to hold: spot it before you check.",
+    "a": "Two things from lesson 1. A consonant written twice is held, the way English holds the *k* in \"book-case\". And a glottal stop is the catch in \"uh-oh\": a hyphen marks it in the middle of a word, and between two identical vowels it's there even without one. One word per step:\n\n| Step | Ilocano | What to listen for |\n|---|---|---|\n| 1 | **uppat** | Held **pp**: *oop-pat* |\n| 2 | **innem** | Held **nn**: *in-nem* |\n| 3 | **tallo** | Held **ll**: *tal-lo* |\n| 4 | **dakkel** | Held **kk**: *dak-kel* |\n| 5 | **bassit** | Held **ss**: *bas-sit* |\n| 6 | **adda** | Held **dd**: *ad-da* |\n| 7 | **anak** | One **n**: no hold |\n| 8 | **nalam-ek** | Hyphen: a catch |\n| 9 | **saan** | A catch: *sa-an* |\n\nWhat makes it good: every written double is held (steps 1–6), the single **n** of *anak* isn't, and the catch in *nalam-ek* and *saan* is there whether or not a hyphen shows it. Then copy the people you talk to: the **e** in *innem*, *dakkel* and *nalam-ek* varies by region, and lesson 1's advice is to copy stress from voices, not from a page.",
+    "tags": [
+      "pronunciation",
+      "lesson-1"
+    ]
+  },
+  {
+    "category": "Sounding Natural",
     "q": "Make **Itedmo kaniak** (Give it to me) sound (a) gentle, (b) respectful to an elder, and (c) like a reasoned request.",
     "a": "| Version | Ilocano | Feel |\n|---|---|---|\n| plain | **Itedmo kaniak.** | flat, can sound like an order |\n| (a) gentle | **Itedmo man kaniak.** | *man* softens: \"could you…\" |\n| (b) respectful | **Itedyo man kaniak, apo.** | plural *-yo* + *apo* for an elder |\n| (c) reasoned | **Itedmo man kaniak. Masapulko ngamin.** | *ngamin*: \"I need it, you see\" |\n\nParticles do most of the work of politeness in Ilocano. **man** is the single highest-value one to adopt: add it to every request and you'll sound kind instead of bossy.",
     "tags": [
